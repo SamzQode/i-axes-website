@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bits3 Admin | Submissions</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body data-page="dashboard" class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">Bits3 Admin</p>
+        <h1>Contact submissions</h1>
+      </div>
+      <div>
+        <span id="admin-user"></span>
+        <button class="secondary" id="logout">Log out</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="filters">
+        <button id="filter-all" class="secondary">All</button>
+        <button id="filter-unread" class="secondary">Unread</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-header">Inbox</div>
+          <div id="inbox-list" class="inbox-list"></div>
+        </section>
+        <section class="panel" id="submission-detail"></section>
+      </div>
+    </main>
+
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>

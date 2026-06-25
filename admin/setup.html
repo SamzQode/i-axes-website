@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bits3 Admin | Setup</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body data-page="setup">
+    <div class="auth-card">
+      <p class="eyebrow">Bits3 Admin</p>
+      <h1>Create admin account</h1>
+      <p>Set up the first admin user to manage contact form submissions.</p>
+      <form id="setup-form">
+        <label>
+          Name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" minlength="8" required />
+        </label>
+        <p id="error" class="error"></p>
+        <button type="submit">Create admin account</button>
+      </form>
+    </div>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>
