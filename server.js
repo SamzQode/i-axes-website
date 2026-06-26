@@ -30,6 +30,6 @@ app.get("/admin/setup", (_req, res) => {
   res.sendFile(path.join(__dirname, "admin", "setup.html"));
 });
 
-app.listen(port, () => {
-  console.log(`Bits3 website running at http://localhost:${port}`);
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Bits3 website running on port ${port}`);
 });

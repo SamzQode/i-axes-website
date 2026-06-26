@@ -15,8 +15,25 @@ const {
 const router = express.Router();
 
 function required(value) {
-  return typeof value === "string" && value.trim().length > 0;
+  return value != null && String(value).trim().length > 0;
 }
+
+router.get("/health", async (_req, res) => {
+  try {
+    if (!process.env.MONGODB_URI) {
+      return res.status(503).json({ ok: false, error: "MONGODB_URI is not configured" });
+    }
+
+    await connectMongo();
+    return res.json({ ok: true, database: "connected" });
+  } catch (error) {
+    console.error("Health check failed:", error);
+    return res.status(503).json({
+      ok: false,
+      error: error instanceof Error ? error.message : "Database connection failed",
+    });
+  }
+});
 
 router.post("/contact", async (req, res) => {
   const { name, email, phone, service, message } = req.body;

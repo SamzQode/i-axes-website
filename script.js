@@ -42,9 +42,13 @@ contactForm?.addEventListener("submit", async (event) => {
   submitButton.textContent = "Sending...";
 
   try {
+    const formData = new FormData(contactForm);
+    const payload = Object.fromEntries(formData.entries());
+
     const response = await fetch(contactForm.action, {
       method: "POST",
-      body: new FormData(contactForm),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
