@@ -225,6 +225,102 @@ button:disabled {
   line-height: 1.7;
 }
 
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.tab-button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.875rem 1rem;
+  background: transparent;
+  color: var(--muted);
+}
+
+.tab-button.active {
+  color: var(--foreground);
+  border-bottom-color: var(--primary);
+  background: transparent;
+}
+
+.success {
+  color: #059669;
+  font-size: 0.875rem;
+}
+
+.empty,
+.muted {
+  color: var(--muted);
+}
+
+.media-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.media-upload-form {
+  padding: 1rem;
+}
+
+.media-upload-form select,
+.media-upload-form input[type="file"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+}
+
+.media-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  padding: 1rem;
+}
+
+.media-card {
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.media-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.media-card-body {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.875rem;
+}
+
+.media-card-body span,
+.media-card-body small {
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .media-layout {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .dashboard-grid {
     grid-template-columns: 1fr;

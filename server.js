@@ -5,14 +5,17 @@ const cookieParser = require("cookie-parser");
 require("dotenv").config();
 
 const apiRouter = require("./routes/api");
+const { ensureUploadDir } = require("./lib/storage");
 
 const app = express();
 const port = Number(process.env.PORT || 4174);
+const uploadDir = ensureUploadDir();
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(cookieParser());
 
+app.use("/uploads", express.static(uploadDir));
 app.use("/api", apiRouter);
 
 app.use("/admin", express.static(path.join(__dirname, "admin")));

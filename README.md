@@ -50,6 +50,30 @@ npm run dev
 1. Visit `/admin/setup` once to create the first admin user
 2. Sign in at `/admin/login`
 3. Review contact submissions at `/admin`
+4. Manage images at `/admin` → **Media** tab
+
+## Media management
+
+Upload and replace site images from the admin **Media** tab.
+
+| Layer | How it works |
+|-------|----------------|
+| **Upload** | Admin UI → choose placement → upload image |
+| **Storage** | Files saved on Hostinger in `uploads/` (served at `/uploads/...`) |
+| **Database** | MongoDB stores slot key, URL, alt text, file metadata |
+| **Frontend** | Homepage loads images from `GET /api/media` via `media.js` |
+
+### Managed placements
+
+- Header logo, hero logo, hero keycap image
+- Contact section logo
+- All 8 portfolio card images
+
+Use **Reset to default** in admin to revert a slot to the original bundled asset.
+
+### Hostinger note
+
+Uploaded files live in the `uploads/` folder on the server. If you redeploy from GitHub, that folder persists on Node.js hosting, but back up important uploads periodically.
 
 ## Project structure
 
@@ -59,5 +83,7 @@ assets/, services/, portfolio/
 server.js
 routes/api.js
 lib/
+media.js
 admin/
+uploads/
 ```

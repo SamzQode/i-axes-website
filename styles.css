@@ -498,56 +498,56 @@ a {
 .hadreen-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/hadreen-application.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/hadreen-application.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(91, 18, 184, 0.72), rgba(19, 201, 255, 0.32));
 }
 
 .mortad-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/bits3 mortad.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/bits3 mortad.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(0, 38, 150, 0.9), rgba(19, 201, 255, 0.28));
 }
 
 .sarha-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/bits3 sarha.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/bits3 sarha.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(20, 184, 166, 0.72), rgba(30, 64, 175, 0.58));
 }
 
 .alphagold-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/bits3 Alpha Gold.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/bits3 Alpha Gold.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(176, 132, 58, 0.72), rgba(255, 255, 255, 0.18));
 }
 
 .clinical-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/bits3 Clinical.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/bits3 Clinical.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(37, 99, 235, 0.72), rgba(20, 184, 166, 0.28));
 }
 
 .prime-trucks-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/bits3 Prime Trucks ERP.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/bits3 Prime Trucks ERP.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(37, 99, 235, 0.68), rgba(12, 12, 14, 0.74));
 }
 
 .jankia-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/bits3 Jankia Website.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/bits3 Jankia Website.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(236, 72, 153, 0.55), rgba(20, 184, 166, 0.34));
 }
 
 .housemaid-card-media {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, #05070a 100%),
-    url("assets/bits3 Housemaid ERP.png?v=1") center / cover no-repeat,
+    var(--media-bg, url("assets/bits3 Housemaid ERP.png?v=1")) center / cover no-repeat,
     linear-gradient(135deg, rgba(44, 50, 82, 0.84), rgba(20, 184, 166, 0.22));
 }
 

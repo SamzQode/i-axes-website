@@ -11,6 +11,15 @@ const {
   hashPassword,
   requireAdminSession,
 } = require("../lib/auth");
+const { upload } = require("../lib/upload");
+const {
+  getPublicMediaMap,
+  listAdminMedia,
+  upsertMediaForSlot,
+  resetMediaSlot,
+  getSlotByKey,
+  MEDIA_SLOTS,
+} = require("../lib/mediaService");
 
 const router = express.Router();
 
@@ -246,6 +255,114 @@ router.delete("/admin/submissions/:id", async (req, res) => {
   } catch (error) {
     console.error("Failed to delete submission:", error);
     return res.status(500).json({ error: "Failed to delete submission" });
+  }
+});
+
+router.get("/media", async (_req, res) => {
+  try {
+    const data = await getPublicMediaMap();
+    return res.json(data);
+  } catch (error) {
+    console.error("Failed to load media:", error);
+    return res.status(500).json({ error: "Failed to load media" });
+  }
+});
+
+router.get("/media/slots", (_req, res) => {
+  return res.json({ slots: MEDIA_SLOTS });
+});
+
+router.get("/admin/media", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const items = await listAdminMedia();
+    return res.json({ items });
+  } catch (error) {
+    console.error("Failed to load admin media:", error);
+    return res.status(500).json({ error: "Failed to load media" });
+  }
+});
+
+router.post("/admin/media", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  upload.single("file")(req, res, async (uploadError) => {
+    if (uploadError) {
+      return res.status(400).json({ error: uploadError.message || "Upload failed" });
+    }
+
+    try {
+      const key = String(req.body.key || "").trim();
+      const alt = String(req.body.alt || "").trim();
+      const slot = getSlotByKey(key);
+
+      if (!slot) {
+        return res.status(400).json({ error: "Invalid media slot selected" });
+      }
+
+      if (!req.file) {
+        return res.status(400).json({ error: "Image file is required" });
+      }
+
+      const url = `/uploads/${req.file.filename}`;
+      const record = await upsertMediaForSlot({
+        key: slot.key,
+        label: slot.label,
+        alt: alt || slot.label,
+        category: slot.category,
+        url,
+        filename: req.file.filename,
+        storagePath: req.file.path,
+        mimeType: req.file.mimetype,
+        size: req.file.size,
+      });
+
+      return res.json({
+        success: true,
+        media: {
+          id: record._id.toString(),
+          key: record.key,
+          label: record.label,
+          alt: record.alt,
+          category: record.category,
+          url: record.url,
+          filename: record.filename,
+          mimeType: record.mimeType,
+          size: record.size,
+          updatedAt: record.updatedAt,
+        },
+      });
+    } catch (error) {
+      console.error("Media upload failed:", error);
+      return res.status(500).json({ error: "Media upload failed" });
+    }
+  });
+});
+
+router.delete("/admin/media/:key", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const slot = getSlotByKey(req.params.key);
+    if (!slot) {
+      return res.status(404).json({ error: "Media slot not found" });
+    }
+
+    await resetMediaSlot(slot.key);
+    return res.json({ success: true, key: slot.key, fallback: slot.fallback });
+  } catch (error) {
+    console.error("Failed to reset media slot:", error);
+    return res.status(500).json({ error: "Failed to reset media slot" });
   }
 });
 

@@ -90,20 +90,140 @@ async function initSetupPage() {
   });
 }
 
+async function uploadMedia(formData) {
+  const response = await fetch("/api/admin/media", {
+    method: "POST",
+    body: formData,
+    credentials: "same-origin",
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || "Upload failed");
+  }
+
+  return data;
+}
+
+async function initMediaPage() {
+  const slotSelect = $("#media-slot");
+  const mediaGrid = $("#media-grid");
+  const uploadForm = $("#media-upload-form");
+  const uploadError = $("#media-upload-error");
+  const uploadSuccess = $("#media-upload-success");
+  const uploadButton = $("#media-upload-button");
+
+  async function loadMedia() {
+    const data = await api("/admin/media");
+    slotSelect.innerHTML = data.items
+      .map(
+        (item) =>
+          `<option value="${item.key}">${item.label}${item.isCustom ? " (custom)" : ""}</option>`
+      )
+      .join("");
+
+    mediaGrid.innerHTML = data.items
+      .map(
+        (item) => `
+          <article class="media-card">
+            <img src="${item.url}" alt="${item.alt}" />
+            <div class="media-card-body">
+              <strong>${item.label}</strong>
+              <span>${item.category}</span>
+              <small>${item.isCustom ? "Custom upload" : "Default asset"}</small>
+              ${
+                item.isCustom
+                  ? `<button class="secondary reset-media" data-key="${item.key}">Reset to default</button>`
+                  : ""
+              }
+            </div>
+          </article>
+        `
+      )
+      .join("");
+
+    mediaGrid.querySelectorAll(".reset-media").forEach((button) => {
+      button.addEventListener("click", async () => {
+        if (!window.confirm("Reset this image to the default asset?")) return;
+        await api(`/admin/media/${button.dataset.key}`, { method: "DELETE" });
+        await loadMedia();
+      });
+    });
+  }
+
+  uploadForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    uploadError.textContent = "";
+    uploadSuccess.textContent = "";
+
+    const fileInput = $("#media-file");
+    if (!fileInput.files?.length) {
+      uploadError.textContent = "Choose an image file first.";
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("key", slotSelect.value);
+    formData.append("alt", $("#media-alt").value);
+    formData.append("file", fileInput.files[0]);
+
+    uploadButton.disabled = true;
+    uploadButton.textContent = "Uploading...";
+
+    try {
+      await uploadMedia(formData);
+      uploadSuccess.textContent = "Image uploaded successfully.";
+      uploadForm.reset();
+      await loadMedia();
+    } catch (error) {
+      uploadError.textContent = error.message;
+    } finally {
+      uploadButton.disabled = false;
+      uploadButton.textContent = "Upload and replace";
+    }
+  });
+
+  await loadMedia();
+}
+
 async function initDashboardPage() {
   let unreadOnly = false;
   let selectedId = null;
+  let mediaInitialized = false;
 
   const inboxEl = $("#inbox-list");
   const detailEl = $("#submission-detail");
   const userEl = $("#admin-user");
   const allBtn = $("#filter-all");
   const unreadBtn = $("#filter-unread");
+  const pageTitle = $("#page-title");
+  const submissionsView = $("#view-submissions");
+  const mediaView = $("#view-media");
+  const tabSubmissions = $("#tab-submissions");
+  const tabMedia = $("#tab-media");
 
   async function ensureAuth() {
     const me = await api("/admin/auth/me");
     userEl.textContent = me.user.name;
   }
+
+  function showView(view) {
+    const isMedia = view === "media";
+    submissionsView.hidden = isMedia;
+    mediaView.hidden = !isMedia;
+    tabSubmissions.classList.toggle("active", !isMedia);
+    tabMedia.classList.toggle("active", isMedia);
+    pageTitle.textContent = isMedia ? "Media library" : "Contact submissions";
+  }
+
+  tabSubmissions.addEventListener("click", () => showView("submissions"));
+  tabMedia.addEventListener("click", async () => {
+    showView("media");
+    if (!mediaInitialized) {
+      await initMediaPage();
+      mediaInitialized = true;
+    }
+  });
 
   async function loadSubmissions() {
     const data = await api(`/admin/submissions?unread=${unreadOnly ? "true" : "false"}`);

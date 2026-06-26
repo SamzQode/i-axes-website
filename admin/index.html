@@ -3,34 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bits3 Admin | Submissions</title>
+    <title>Bits3 Admin</title>
     <link rel="stylesheet" href="/admin/admin.css" />
   </head>
   <body data-page="dashboard" class="admin-shell">
     <header class="admin-header">
       <div>
         <p class="eyebrow">Bits3 Admin</p>
-        <h1>Contact submissions</h1>
+        <h1 id="page-title">Contact submissions</h1>
       </div>
-      <div>
+      <div class="admin-header-actions">
         <span id="admin-user"></span>
         <button class="secondary" id="logout">Log out</button>
       </div>
     </header>
 
-    <main class="admin-main">
-      <div class="filters">
-        <button id="filter-all" class="secondary">All</button>
-        <button id="filter-unread" class="secondary">Unread</button>
-      </div>
+    <nav class="admin-tabs">
+      <button id="tab-submissions" class="tab-button active">Submissions</button>
+      <button id="tab-media" class="tab-button">Media</button>
+    </nav>
 
-      <div class="dashboard-grid">
-        <section class="panel">
-          <div class="panel-header">Inbox</div>
-          <div id="inbox-list" class="inbox-list"></div>
-        </section>
-        <section class="panel" id="submission-detail"></section>
-      </div>
+    <main class="admin-main">
+      <section id="view-submissions">
+        <div class="filters">
+          <button id="filter-all" class="secondary">All</button>
+          <button id="filter-unread" class="secondary">Unread</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-header">Inbox</div>
+            <div id="inbox-list" class="inbox-list"></div>
+          </section>
+          <section class="panel" id="submission-detail"></section>
+        </div>
+      </section>
+
+      <section id="view-media" hidden>
+        <div class="media-layout">
+          <section class="panel media-upload-panel">
+            <div class="panel-header">Upload image</div>
+            <form id="media-upload-form" class="media-upload-form">
+              <label>
+                Placement
+                <select id="media-slot" name="key" required></select>
+              </label>
+              <label>
+                Alt text
+                <input type="text" id="media-alt" name="alt" placeholder="Describe the image" />
+              </label>
+              <label>
+                Image file
+                <input type="file" id="media-file" name="file" accept="image/*" required />
+              </label>
+              <p id="media-upload-error" class="error"></p>
+              <p id="media-upload-success" class="success"></p>
+              <button type="submit" id="media-upload-button">Upload and replace</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">Managed media</div>
+            <div id="media-grid" class="media-grid"></div>
+          </section>
+        </div>
+      </section>
     </main>
 
     <script src="/admin/admin.js"></script>
