@@ -1,6 +1,13 @@
 # Bits3 Website
 
-Static marketing website for [bits3.com](https://bits3.com) with MongoDB-backed contact form submissions and an admin dashboard.
+Official marketing site for [bits3.com](https://bits3.com): static HTML frontend, Express API, MongoDB, and Hostinger Node.js hosting.
+
+| | |
+|--|--|
+| **Project name** | Bits3 Website |
+| **Local folder** | `/Users/samz/Bits-website` |
+| **GitHub** | [bits3-tech/Bits-website](https://github.com/bits3-tech/Bits-website) |
+| **Deploy target** | Hostinger Node.js Web App → bits3.com |
 
 ## Stack
 
