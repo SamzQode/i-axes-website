@@ -9,6 +9,11 @@ async function applyDynamicMedia() {
       const media = slots[element.dataset.mediaKey];
       if (!media) return;
 
+      if (element.classList.contains("hero-slide")) {
+        element.style.backgroundImage = `url("${media.url}")`;
+        return;
+      }
+
       if (element.tagName === "IMG") {
         element.src = media.url;
         if (media.alt) {

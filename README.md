@@ -1,96 +1,104 @@
-# Bits3 Website
+# i-Axes Website
 
-Official marketing site for [bits3.com](https://bits3.com): static HTML frontend, Express API, MongoDB, and Hostinger Node.js hosting.
+Corporate website for **i-Axes**, built with the same stack and deployment model as [Bits3 Website](https://github.com/bits3-tech/Bits-website): static HTML/CSS/vanilla JS frontend, Express backend, MongoDB Atlas, and Hostinger Node.js Web App hosting.
 
-| | |
-|--|--|
-| **Project name** | Bits3 Website |
-| **Local folder** | `/Users/samz/Bits-website` |
-| **GitHub** | [bits3-tech/Bits-website](https://github.com/bits3-tech/Bits-website) |
-| **Deploy target** | Hostinger Node.js Web App → bits3.com |
+Content is based on [Synergy MITS](https://synergymits.com/) and can be edited from the built-in admin CMS without touching code.
 
 ## Stack
 
-- HTML, CSS, vanilla JavaScript
-- Node.js + Express
-- MongoDB Atlas (contact submissions + admin users)
+- **Frontend:** Static HTML, CSS, vanilla JS
+- **Backend:** Node.js + Express
+- **Database:** MongoDB Atlas (`innovation.axis.info@gmail.com`)
+- **Hosting:** Hostinger Node.js Web App (`innovation.axis.info@gmail.com`)
+- **Admin CMS:** Text content, custom pages, media slots, contact submissions
 
 ## Local development
 
-1. Copy `env.example` to `.env` and set:
-   - `MONGODB_URI` — your MongoDB Atlas connection string
-   - `ADMIN_JWT_SECRET` — a long random secret
-2. Install dependencies:
-
 ```bash
+cd "/Users/samz/i-Axes Website"
+cp env.example .env
+# Edit .env with your MongoDB URI and ADMIN_JWT_SECRET
 npm install
-```
-
-3. Start the server:
-
-```bash
 npm run dev
 ```
 
-4. Open:
-   - Website: `http://localhost:4174`
-   - Admin setup: `http://localhost:4174/admin/setup`
-   - Admin dashboard: `http://localhost:4174/admin`
+Open:
 
-## Hostinger Node.js deployment
+- Site: http://localhost:4175
+- Admin setup: http://localhost:4175/admin/setup
+- Admin login: http://localhost:4175/admin/login
+
+## Admin CMS
+
+| Tab | What you can edit |
+|-----|-------------------|
+| **Content** | All homepage, about page, navigation, footer, and contact text |
+| **Pages** | Create new pages at `/p/your-slug`, optionally show in navigation |
+| **Media** | Replace logo, hero image, and section images |
+| **Submissions** | Read contact form messages |
+
+### Add a new page
+
+1. Go to **Admin → Pages**
+2. Click **New page**
+3. Set slug (e.g. `careers`), title, body, and optional nav settings
+4. Save — page is live at `/p/careers`
+
+## Environment variables
+
+| Variable | Required | Notes |
+|----------|----------|-------|
+| `MONGODB_URI` | Yes | Atlas cluster for `innovation.axis.info@gmail.com` |
+| `ADMIN_JWT_SECRET` | Yes | Long random string for admin sessions |
+| `PORT` | No | Defaults to `4175` locally; Hostinger sets `$PORT` |
+| `NODE_ENV` | Production | Set to `production` on Hostinger |
+| `UPLOAD_DIR` | No | Optional persistent upload path on server |
+
+## Hostinger deployment
 
 | Setting | Value |
-|--------|--------|
+|---------|--------|
+| Type | Node.js Web App |
+| GitHub org | `bits3-tech` (same as Bits3 Website) |
 | Install | `npm ci` |
 | Build | `npm run build` |
 | Start | `npm run start -- -p $PORT` |
 | Node.js | 20 |
 
-### Required environment variables
+**Env vars on Hostinger:** `MONGODB_URI`, `ADMIN_JWT_SECRET`, `NODE_ENV=production`
 
-- `MONGODB_URI`
-- `ADMIN_JWT_SECRET`
-- `NODE_ENV=production`
-
-## Admin workflow
-
-1. Visit `/admin/setup` once to create the first admin user
-2. Sign in at `/admin/login`
-3. Review contact submissions at `/admin`
-4. Manage images at `/admin` → **Media** tab
-
-## Media management
-
-Upload and replace site images from the admin **Media** tab.
-
-| Layer | How it works |
-|-------|----------------|
-| **Upload** | Admin UI → choose placement → upload image |
-| **Storage** | Files saved on Hostinger in `uploads/` (served at `/uploads/...`) |
-| **Database** | MongoDB stores slot key, URL, alt text, file metadata |
-| **Frontend** | Homepage loads images from `GET /api/media` via `media.js` |
-
-### Managed placements
-
-- Header logo, hero logo, hero keycap image
-- Contact section logo
-- All 8 portfolio card images
-
-Use **Reset to default** in admin to revert a slot to the original bundled asset.
-
-### Hostinger note
-
-Uploaded files live in the `uploads/` folder on the server. If you redeploy from GitHub, that folder persists on Node.js hosting, but back up important uploads periodically.
+Use GitHub for code changes — Hostinger File Manager edits are overwritten on redeploy.
 
 ## Project structure
 
 ```text
-index.html, about.html, styles.css, script.js
-assets/, services/, portfolio/
-server.js
-routes/api.js
-lib/
-media.js
-admin/
-uploads/
+/Users/samz/i-Axes Website/
+├── index.html, about.html, page.html
+├── styles.css, script.js, content.js, media.js
+├── assets/                 # Default logo and images
+├── server.js
+├── routes/api.js
+├── lib/
+│   ├── contentDefaults.js  # Default Synergy MITS text
+│   ├── contentService.js
+│   ├── mediaService.js
+│   └── models/
+├── admin/                  # CMS dashboard
+└── uploads/                # Uploaded media (gitignored)
 ```
+
+## Logo
+
+The default logo is stored in `assets/logo-light.png` and `assets/logo-dark.png`. Replace it through **Admin → Media**, or swap the files in `assets/`.
+
+## GitHub setup
+
+Create a new repository under `bits3-tech` (for example `i-Axes-Website`), then:
+
+```bash
+cd "/Users/samz/i-Axes Website"
+git remote set-url origin git@github.com:bits3-tech/i-Axes-Website.git
+git push -u origin main
+```
+
+Connect that repo to the Hostinger Node.js Web App on the `innovation.axis.info@gmail.com` account.

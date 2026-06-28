@@ -186,10 +186,239 @@ async function initMediaPage() {
   await loadMedia();
 }
 
+async function initContentPage() {
+  const groupList = $("#content-group-list");
+  const contentForm = $("#content-form");
+  const groupTitle = $("#content-group-title");
+  const saveButton = $("#save-content");
+  const messageEl = $("#content-message");
+  let groups = [];
+  let activeGroupId = null;
+  let dirty = false;
+
+  function markDirty() {
+    dirty = true;
+    saveButton.disabled = false;
+  }
+
+  function renderGroupButtons() {
+    groupList.innerHTML = groups
+      .map(
+        (group) =>
+          `<button type="button" class="content-group-button ${
+            group.id === activeGroupId ? "active" : ""
+          }" data-id="${group.id}">${group.label}</button>`
+      )
+      .join("");
+
+    groupList.querySelectorAll(".content-group-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeGroupId = button.dataset.id;
+        renderActiveGroup();
+        renderGroupButtons();
+      });
+    });
+  }
+
+  function renderActiveGroup() {
+    const group = groups.find((item) => item.id === activeGroupId);
+    if (!group) {
+      contentForm.innerHTML = '<p class="empty">Select a section to edit site text.</p>';
+      groupTitle.textContent = "Select a section";
+      saveButton.disabled = true;
+      return;
+    }
+
+    groupTitle.textContent = group.label;
+    contentForm.innerHTML = group.fields
+      .map(
+        (field) => `
+          <label>
+            ${field.label}
+            ${
+              field.value.length > 120
+                ? `<textarea name="${field.key}" rows="4">${escapeHtml(field.value)}</textarea>`
+                : `<input type="text" name="${field.key}" value="${escapeHtml(field.value)}" />`
+            }
+          </label>
+        `
+      )
+      .join("");
+
+    contentForm.querySelectorAll("input, textarea").forEach((input) => {
+      input.addEventListener("input", markDirty);
+    });
+
+    dirty = false;
+    saveButton.disabled = true;
+  }
+
+  saveButton.addEventListener("click", async () => {
+    messageEl.textContent = "";
+    const updates = Object.fromEntries(new FormData(contentForm).entries());
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+      await api("/admin/content", {
+        method: "PUT",
+        body: JSON.stringify({ updates }),
+      });
+      messageEl.textContent = "Content saved.";
+      dirty = false;
+      const data = await api("/admin/content");
+      groups = data.groups;
+      renderActiveGroup();
+    } catch (error) {
+      messageEl.textContent = error.message;
+    } finally {
+      saveButton.textContent = "Save changes";
+      saveButton.disabled = !dirty;
+    }
+  });
+
+  const data = await api("/admin/content");
+  groups = data.groups;
+  activeGroupId = groups[0]?.id || null;
+  renderGroupButtons();
+  renderActiveGroup();
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+async function initPagesPage() {
+  const pagesList = $("#pages-list");
+  const pageForm = $("#page-form");
+  const pageError = $("#page-form-error");
+  const pageSuccess = $("#page-form-success");
+  const deleteButton = $("#delete-page-button");
+  let pages = [];
+  let selectedId = null;
+
+  function clearMessages() {
+    pageError.textContent = "";
+    pageSuccess.textContent = "";
+  }
+
+  function fillForm(page) {
+    $("#page-id").value = page?.id || "";
+    $("#page-slug").value = page?.slug || "";
+    $("#page-title-input").value = page?.title || "";
+    $("#page-eyebrow").value = page?.eyebrow || "";
+    $("#page-hero-title").value = page?.heroTitle || "";
+    $("#page-body").value = page?.body || "";
+    $("#page-show-nav").checked = Boolean(page?.showInNav);
+    $("#page-nav-label").value = page?.navLabel || "";
+    $("#page-nav-order").value = page?.navOrder ?? 0;
+    $("#page-published").checked = page?.published !== false;
+    deleteButton.disabled = !page?.id;
+  }
+
+  function renderPagesList() {
+    if (!pages.length) {
+      pagesList.innerHTML = '<p class="empty">No custom pages yet.</p>';
+      return;
+    }
+
+    pagesList.innerHTML = pages
+      .map(
+        (page) => `
+          <button type="button" class="page-list-item ${page.id === selectedId ? "active" : ""}" data-id="${page.id}">
+            <strong>${page.title}</strong>
+            <span>/p/${page.slug}</span>
+          </button>
+        `
+      )
+      .join("");
+
+    pagesList.querySelectorAll(".page-list-item").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedId = button.dataset.id;
+        const page = pages.find((item) => item.id === selectedId);
+        fillForm(page);
+        renderPagesList();
+      });
+    });
+  }
+
+  async function loadPages() {
+    const data = await api("/admin/pages");
+    pages = data.pages;
+    if (!selectedId && pages[0]) {
+      selectedId = pages[0].id;
+      fillForm(pages[0]);
+    }
+    renderPagesList();
+  }
+
+  $("#new-page-button").addEventListener("click", () => {
+    selectedId = null;
+    fillForm(null);
+    renderPagesList();
+  });
+
+  pageForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessages();
+
+    const payload = Object.fromEntries(new FormData(pageForm).entries());
+    payload.showInNav = $("#page-show-nav").checked;
+    payload.published = $("#page-published").checked;
+    payload.navOrder = Number(payload.navOrder || 0);
+
+    try {
+      if (payload.id) {
+        await api(`/admin/pages/${payload.id}`, {
+          method: "PATCH",
+          body: JSON.stringify(payload),
+        });
+      } else {
+        const created = await api("/admin/pages", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        selectedId = created.page.id;
+      }
+
+      pageSuccess.textContent = "Page saved.";
+      await loadPages();
+    } catch (error) {
+      pageError.textContent = error.message;
+    }
+  });
+
+  deleteButton.addEventListener("click", async () => {
+    const id = $("#page-id").value;
+    if (!id || !window.confirm("Delete this page?")) return;
+
+    clearMessages();
+    try {
+      await api(`/admin/pages/${id}`, { method: "DELETE" });
+      selectedId = null;
+      fillForm(null);
+      await loadPages();
+      pageSuccess.textContent = "Page deleted.";
+    } catch (error) {
+      pageError.textContent = error.message;
+    }
+  });
+
+  await loadPages();
+  if (!selectedId) fillForm(null);
+}
+
 async function initDashboardPage() {
   let unreadOnly = false;
   let selectedId = null;
   let mediaInitialized = false;
+  let contentInitialized = false;
+  let pagesInitialized = false;
 
   const inboxEl = $("#inbox-list");
   const detailEl = $("#submission-detail");
@@ -198,9 +427,20 @@ async function initDashboardPage() {
   const unreadBtn = $("#filter-unread");
   const pageTitle = $("#page-title");
   const submissionsView = $("#view-submissions");
+  const contentView = $("#view-content");
+  const pagesView = $("#view-pages");
   const mediaView = $("#view-media");
   const tabSubmissions = $("#tab-submissions");
+  const tabContent = $("#tab-content");
+  const tabPages = $("#tab-pages");
   const tabMedia = $("#tab-media");
+
+  const titles = {
+    submissions: "Contact submissions",
+    content: "Site content",
+    pages: "Custom pages",
+    media: "Media library",
+  };
 
   async function ensureAuth() {
     const me = await api("/admin/auth/me");
@@ -208,15 +448,33 @@ async function initDashboardPage() {
   }
 
   function showView(view) {
-    const isMedia = view === "media";
-    submissionsView.hidden = isMedia;
-    mediaView.hidden = !isMedia;
-    tabSubmissions.classList.toggle("active", !isMedia);
-    tabMedia.classList.toggle("active", isMedia);
-    pageTitle.textContent = isMedia ? "Media library" : "Contact submissions";
+    submissionsView.hidden = view !== "submissions";
+    contentView.hidden = view !== "content";
+    pagesView.hidden = view !== "pages";
+    mediaView.hidden = view !== "media";
+
+    tabSubmissions.classList.toggle("active", view === "submissions");
+    tabContent.classList.toggle("active", view === "content");
+    tabPages.classList.toggle("active", view === "pages");
+    tabMedia.classList.toggle("active", view === "media");
+    pageTitle.textContent = titles[view];
   }
 
   tabSubmissions.addEventListener("click", () => showView("submissions"));
+  tabContent.addEventListener("click", async () => {
+    showView("content");
+    if (!contentInitialized) {
+      await initContentPage();
+      contentInitialized = true;
+    }
+  });
+  tabPages.addEventListener("click", async () => {
+    showView("pages");
+    if (!pagesInitialized) {
+      await initPagesPage();
+      pagesInitialized = true;
+    }
+  });
   tabMedia.addEventListener("click", async () => {
     showView("media");
     if (!mediaInitialized) {

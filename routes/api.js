@@ -20,6 +20,17 @@ const {
   getSlotByKey,
   MEDIA_SLOTS,
 } = require("../lib/mediaService");
+const {
+  getPublicContentMap,
+  getAdminContentGroups,
+  updateContentFields,
+  listPublicPages,
+  listAdminPages,
+  getPageBySlug,
+  createPage,
+  updatePage,
+  deletePage,
+} = require("../lib/contentService");
 
 const router = express.Router();
 
@@ -45,7 +56,7 @@ router.get("/health", async (_req, res) => {
 });
 
 router.post("/contact", async (req, res) => {
-  const { name, email, phone, service, message } = req.body;
+  const { name, email, phone, company, service, message } = req.body;
 
   if (!required(name) || !required(email) || !required(service) || !required(message)) {
     return res.status(400).json({ message: "Please fill the required fields." });
@@ -57,6 +68,7 @@ router.post("/contact", async (req, res) => {
       name: String(name).trim(),
       email: String(email).trim().toLowerCase(),
       phone: phone ? String(phone).trim() : undefined,
+      company: company ? String(company).trim() : undefined,
       service: String(service).trim(),
       message: String(message).trim(),
     });
@@ -65,7 +77,7 @@ router.post("/contact", async (req, res) => {
   } catch (error) {
     console.error("Contact submission failed:", error);
     return res.status(500).json({
-      message: "We could not send the message right now. Please email info@bits3.com.",
+      message: "We could not send the message right now. Please try again later.",
     });
   }
 });
@@ -255,6 +267,212 @@ router.delete("/admin/submissions/:id", async (req, res) => {
   } catch (error) {
     console.error("Failed to delete submission:", error);
     return res.status(500).json({ error: "Failed to delete submission" });
+  }
+});
+
+router.get("/content", async (_req, res) => {
+  try {
+    const content = await getPublicContentMap();
+    return res.json({ content });
+  } catch (error) {
+    console.error("Failed to load content:", error);
+    return res.status(500).json({ error: "Failed to load content" });
+  }
+});
+
+router.get("/pages", async (_req, res) => {
+  try {
+    const pages = await listPublicPages();
+    return res.json({
+      pages: pages.map((page) => ({
+        slug: page.slug,
+        title: page.title,
+        eyebrow: page.eyebrow,
+        heroTitle: page.heroTitle,
+        showInNav: page.showInNav,
+        navLabel: page.navLabel || page.title,
+        navOrder: page.navOrder,
+      })),
+    });
+  } catch (error) {
+    console.error("Failed to load pages:", error);
+    return res.status(500).json({ error: "Failed to load pages" });
+  }
+});
+
+router.get("/pages/:slug", async (req, res) => {
+  try {
+    const page = await getPageBySlug(req.params.slug);
+    if (!page) {
+      return res.status(404).json({ error: "Page not found" });
+    }
+
+    return res.json({
+      page: {
+        slug: page.slug,
+        title: page.title,
+        eyebrow: page.eyebrow,
+        heroTitle: page.heroTitle,
+        body: page.body,
+      },
+    });
+  } catch (error) {
+    console.error("Failed to load page:", error);
+    return res.status(500).json({ error: "Failed to load page" });
+  }
+});
+
+router.get("/admin/content", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const groups = await getAdminContentGroups();
+    return res.json({ groups });
+  } catch (error) {
+    console.error("Failed to load admin content:", error);
+    return res.status(500).json({ error: "Failed to load content" });
+  }
+});
+
+router.put("/admin/content", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const updates = req.body?.updates;
+    if (!updates || typeof updates !== "object") {
+      return res.status(400).json({ error: "Updates object is required" });
+    }
+
+    const content = await updateContentFields(updates);
+    return res.json({ success: true, content });
+  } catch (error) {
+    console.error("Failed to update content:", error);
+    return res.status(500).json({ error: "Failed to update content" });
+  }
+});
+
+router.get("/admin/pages", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const pages = await listAdminPages();
+    return res.json({
+      pages: pages.map((page) => ({
+        id: page._id.toString(),
+        slug: page.slug,
+        title: page.title,
+        eyebrow: page.eyebrow,
+        heroTitle: page.heroTitle,
+        body: page.body,
+        showInNav: page.showInNav,
+        navLabel: page.navLabel,
+        navOrder: page.navOrder,
+        published: page.published,
+        updatedAt: page.updatedAt,
+      })),
+    });
+  } catch (error) {
+    console.error("Failed to load admin pages:", error);
+    return res.status(500).json({ error: "Failed to load pages" });
+  }
+});
+
+router.post("/admin/pages", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const { slug, title } = req.body;
+    if (!slug || !title) {
+      return res.status(400).json({ error: "Slug and title are required" });
+    }
+
+    const page = await createPage(req.body);
+    return res.json({
+      page: {
+        id: page._id.toString(),
+        slug: page.slug,
+        title: page.title,
+        eyebrow: page.eyebrow,
+        heroTitle: page.heroTitle,
+        body: page.body,
+        showInNav: page.showInNav,
+        navLabel: page.navLabel,
+        navOrder: page.navOrder,
+        published: page.published,
+      },
+    });
+  } catch (error) {
+    console.error("Failed to create page:", error);
+    if (error?.code === 11000) {
+      return res.status(409).json({ error: "A page with this slug already exists" });
+    }
+    return res.status(500).json({ error: "Failed to create page" });
+  }
+});
+
+router.patch("/admin/pages/:id", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const page = await updatePage(req.params.id, req.body);
+    if (!page) {
+      return res.status(404).json({ error: "Page not found" });
+    }
+
+    return res.json({
+      page: {
+        id: page._id.toString(),
+        slug: page.slug,
+        title: page.title,
+        eyebrow: page.eyebrow,
+        heroTitle: page.heroTitle,
+        body: page.body,
+        showInNav: page.showInNav,
+        navLabel: page.navLabel,
+        navOrder: page.navOrder,
+        published: page.published,
+      },
+    });
+  } catch (error) {
+    console.error("Failed to update page:", error);
+    if (error?.code === 11000) {
+      return res.status(409).json({ error: "A page with this slug already exists" });
+    }
+    return res.status(500).json({ error: "Failed to update page" });
+  }
+});
+
+router.delete("/admin/pages/:id", async (req, res) => {
+  const session = await requireAdminSession(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  try {
+    const page = await deletePage(req.params.id);
+    if (!page) {
+      return res.status(404).json({ error: "Page not found" });
+    }
+
+    return res.json({ success: true });
+  } catch (error) {
+    console.error("Failed to delete page:", error);
+    return res.status(500).json({ error: "Failed to delete page" });
   }
 });
 

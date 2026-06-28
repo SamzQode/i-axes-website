@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Get in touch with innovative axes — our global team is ready to help you scale."
+      data-content-key="contactPage.meta.description"
+    />
+    <title>Contact Us | innovative axes</title>
+    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=15" />
+  </head>
+  <body class="contact-page">
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="innovative axes home">
+          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="/" data-content-key="nav.home">Home</a>
+          <a href="about.html" data-content-key="nav.about">About</a>
+          <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
+          <span data-custom-nav></span>
+          <a href="contact.html" class="is-active" aria-current="page" data-content-key="nav.contact">Contact</a>
+          <a class="button button-nav" href="#contact-form-section" data-content-key="nav.cta">Get Started</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="contact-main">
+      <section class="contact-hero">
+        <div class="contact-hero-inner">
+          <span class="hero-badge" data-content-key="contactPage.hero.badge">Get In Touch</span>
+          <h1 data-content-key="contactPage.hero.title">Let's Architect Your Future</h1>
+          <p data-content-key="contactPage.hero.lead">
+            Ready to accelerate your digital transformation? Our global team of experts is standing by to help you scale.
+          </p>
+        </div>
+      </section>
+
+      <section class="contact-body" id="contact-form-section">
+        <div class="contact-form-col">
+          <h2 data-content-key="contactPage.form.title">Send Us a Message</h2>
+          <form class="contact-page-form" id="contact-form">
+            <div class="form-row">
+              <label>
+                <span data-content-key="contactPage.form.nameLabel">Full Name</span>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Marcus Jenkins"
+                  data-content-key="contactPage.form.namePlaceholder"
+                  data-content-attr="placeholder"
+                />
+              </label>
+              <label>
+                <span data-content-key="contactPage.form.companyLabel">Company</span>
+                <input
+                  type="text"
+                  name="company"
+                  placeholder="Acme Corp"
+                  data-content-key="contactPage.form.companyPlaceholder"
+                  data-content-attr="placeholder"
+                />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span data-content-key="contactPage.form.emailLabel">Email Address</span>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="marcus@acme.com"
+                  data-content-key="contactPage.form.emailPlaceholder"
+                  data-content-attr="placeholder"
+                />
+              </label>
+              <label>
+                <span data-content-key="contactPage.form.phoneLabel">Phone Number</span>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="+966 50 123 4567"
+                  data-content-key="contactPage.form.phonePlaceholder"
+                  data-content-attr="placeholder"
+                />
+              </label>
+            </div>
+            <label>
+              <span data-content-key="contactPage.form.subjectLabel">Subject</span>
+              <select name="service" required>
+                <option value="" data-content-key="contactPage.form.subjectPlaceholder">Choose a service area</option>
+                <option value="Cloud & Infrastructure">Cloud &amp; Infrastructure</option>
+                <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                <option value="Digital Strategy & Consulting">Digital Strategy &amp; Consulting</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Data Analytics & BI">Data Analytics &amp; BI</option>
+                <option value="Custom Software Development">Custom Software Development</option>
+              </select>
+            </label>
+            <label>
+              <span data-content-key="contactPage.form.messageLabel">Message</span>
+              <textarea
+                name="message"
+                rows="6"
+                required
+                placeholder="Tell us about your project goals and timeline..."
+                data-content-key="contactPage.form.messagePlaceholder"
+                data-content-attr="placeholder"
+              ></textarea>
+            </label>
+            <p class="form-message" id="contact-message"></p>
+            <button type="submit" class="button button-submit" data-content-key="contactPage.form.submit">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <aside class="contact-sidebar">
+          <div class="contact-details-block">
+            <h2 data-content-key="contactPage.details.title">Contact Details</h2>
+            <ul class="contact-info-list">
+              <li>
+                <span class="contact-info-icon" aria-hidden="true">
+                  <span class="ia-icon ia-icon-map-pin"></span>
+                </span>
+                <span class="contact-info-text">
+                  <span class="contact-info-label" data-content-key="contactPage.details.hq.label">Riyadh HQ</span>
+                  <span data-content-key="contactPage.details.hq.value">Al Arid St, Riyadh North, Riyadh</span>
+                </span>
+              </li>
+              <li>
+                <span class="contact-info-icon" aria-hidden="true">
+                  <span class="ia-icon ia-icon-phone"></span>
+                </span>
+                <span class="contact-info-text">
+                  <span class="contact-info-label" data-content-key="contactPage.details.phone.label">Phone</span>
+                  <span data-content-key="contactPage.details.phone.value">+966 50 123 4567</span>
+                </span>
+              </li>
+              <li>
+                <span class="contact-info-icon" aria-hidden="true">
+                  <span class="ia-icon ia-icon-mail"></span>
+                </span>
+                <span class="contact-info-text">
+                  <span class="contact-info-label" data-content-key="contactPage.details.email.label">Email</span>
+                  <span data-content-key="contactPage.details.email.value">info@i-axes.com</span>
+                </span>
+              </li>
+              <li>
+                <span class="contact-info-icon" aria-hidden="true">
+                  <span class="ia-icon ia-icon-clock"></span>
+                </span>
+                <span class="contact-info-text">
+                  <span class="contact-info-label" data-content-key="contactPage.details.hours.label">Office Hours</span>
+                  <span data-content-key="contactPage.details.hours.value">Sunday - Thursday 8am-4pm (+3 GMT)</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-follow">
+            <h2 data-content-key="contactPage.follow.title">Follow Us</h2>
+            <ul class="contact-social-list">
+              <li>
+                <a href="https://www.linkedin.com/company/innovative-axes" data-content-key="social.linkedin" data-content-attr="href" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-social-icon" aria-hidden="true"><span class="ia-icon ia-icon-linkedin"></span></span>
+                  <span data-content-key="contactPage.follow.1">LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://twitter.com/innovativeaxes" data-content-key="social.twitter" data-content-attr="href" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-social-icon" aria-hidden="true"><span class="ia-icon ia-icon-twitter"></span></span>
+                  <span data-content-key="contactPage.follow.2">Twitter / X</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.facebook.com/innovativeaxes" data-content-key="social.facebook" data-content-attr="href" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-social-icon" aria-hidden="true"><span class="ia-icon ia-icon-facebook"></span></span>
+                  <span data-content-key="contactPage.follow.3">Facebook</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/innovativeaxes" data-content-key="social.instagram" data-content-attr="href" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-social-icon" aria-hidden="true"><span class="ia-icon ia-icon-instagram"></span></span>
+                  <span data-content-key="contactPage.follow.4">Instagram</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/@innovativeaxes" data-content-key="social.youtube" data-content-attr="href" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-social-icon" aria-hidden="true"><span class="ia-icon ia-icon-youtube"></span></span>
+                  <span data-content-key="contactPage.follow.5">YouTube</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <section class="contact-offices">
+        <h2 data-content-key="contactPage.offices.title">Our Offices</h2>
+        <div class="contact-offices-grid contact-offices-grid--single">
+          <article class="office-card">
+            <h3 data-content-key="contactPage.offices.1.title">Riyadh HQ</h3>
+            <div class="office-meta">
+              <p data-content-key="contactPage.offices.1.address">Al Arid St, Riyadh North, Riyadh</p>
+              <p class="office-phone" data-content-key="contactPage.offices.1.phone">+966 50 123 4567</p>
+            </div>
+            <a class="office-link" href="https://www.google.com/maps/search/?api=1&query=Al+Arid+St,+Riyadh+North,+Riyadh" target="_blank" rel="noopener noreferrer" data-content-key="contactPage.offices.1.directions">Get Directions →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-map">
+        <div class="contact-map-media">
+          <img
+            src="assets/contact-map-hd.png"
+            srcset="assets/figma/contact-map.png 1536w, assets/contact-map-hd.png 4608w"
+            sizes="100vw"
+            alt="Global network map"
+            data-media-key="contact-map"
+            width="4608"
+            height="2016"
+            decoding="async"
+          />
+          <span class="contact-map-glow" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="contact-faq">
+        <div class="contact-faq-header">
+          <h2 data-content-key="contactPage.faq.title">Common Inquiries</h2>
+          <p data-content-key="contactPage.faq.intro">Everything you need to know about partnering with us.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span data-content-key="contactPage.faq.1.question">What is your typical project timeline?</span>
+              <span class="faq-icon" aria-hidden="true"><span class="ia-icon ia-icon-plus"></span></span>
+            </summary>
+            <p data-content-key="contactPage.faq.1.answer">
+              Most engagements run 8–16 weeks depending on scope, with phased milestones so you see value early.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-content-key="contactPage.faq.2.question">Do you offer ongoing post-launch support?</span>
+              <span class="faq-icon" aria-hidden="true"><span class="ia-icon ia-icon-plus"></span></span>
+            </summary>
+            <p data-content-key="contactPage.faq.2.answer">
+              Yes. We offer managed services, SLA-backed support, and continuous optimization after go-live.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-content-key="contactPage.faq.3.question">Can you integrate with our existing legacy systems?</span>
+              <span class="faq-icon" aria-hidden="true"><span class="ia-icon ia-icon-plus"></span></span>
+            </summary>
+            <p data-content-key="contactPage.faq.3.answer">
+              We specialize in API-first integrations and phased migrations that keep legacy systems running during transition.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-content-key="contactPage.faq.4.question">How do you handle data privacy and security compliance?</span>
+              <span class="faq-icon" aria-hidden="true"><span class="ia-icon ia-icon-plus"></span></span>
+            </summary>
+            <p data-content-key="contactPage.faq.4.answer">
+              We follow GDPR, SOC 2, and industry-specific frameworks with encryption, access controls, and audit trails built in.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="/" aria-label="innovative axes home">
+            <img class="brand-logo" src="assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
+          </a>
+          <p data-content-key="footer.description">
+            Transforming legacy business into digital pioneers through elite engineering and strategic innovation.
+          </p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/company/innovative-axes" data-content-key="social.linkedin" data-content-attr="href" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-linkedin" aria-hidden="true"></span></a>
+            <a href="https://twitter.com/innovativeaxes" data-content-key="social.twitter" data-content-attr="href" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-twitter" aria-hidden="true"></span></a>
+            <a href="https://www.instagram.com/innovativeaxes" data-content-key="social.instagram" data-content-attr="href" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-instagram" aria-hidden="true"></span></a>
+            <a href="https://www.facebook.com/innovativeaxes" data-content-key="social.facebook" data-content-attr="href" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-facebook" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="footer-menus">
+          <div class="footer-menu">
+            <p class="footer-menu-title" data-content-key="footer.company.title">Company</p>
+            <a href="about.html" data-content-key="footer.company.1">About Us</a>
+            <a href="#" data-content-key="footer.company.2">Careers</a>
+            <a href="contact.html" data-content-key="footer.company.3">Contact</a>
+            <a href="#" data-content-key="footer.company.4">Press</a>
+          </div>
+          <div class="footer-menu">
+            <p class="footer-menu-title" data-content-key="footer.services.title">Services</p>
+            <a href="solutions.html" data-content-key="footer.services.1">Strategy</a>
+            <a href="solutions.html" data-content-key="footer.services.2">Engineering</a>
+            <a href="solutions.html" data-content-key="footer.services.3">AI/ML</a>
+            <a href="solutions.html" data-content-key="footer.services.4">Cloud</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <hr class="footer-divider" />
+        <div class="footer-legal">
+          <p data-content-key="footer.rights">© 2026 Innovative Axes. All rights reserved.</p>
+          <div class="footer-legal-links">
+            <a href="#" data-content-key="footer.privacy">Privacy Policy</a>
+            <a href="#" data-content-key="footer.terms">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="content.js"></script>
+    <script src="media.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

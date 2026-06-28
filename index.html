@@ -5,329 +5,214 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Bits3 builds apps, ERP platforms, AI automations, WhatsApp API integrations, and technical consultation for modern businesses."
+      content="Digital transformation agency combining deep strategy with cutting-edge engineering."
+      data-content-key="site.description"
     />
-    <title>Bits3 | Apps, ERP, AI Automation & Technical Consultation</title>
-    <link rel="icon" href="assets/logo-light.png" data-media-key="logo-light" />
-    <link rel="stylesheet" href="styles.css?v=37" />
+    <title>innovative axes | Digital Transformation Agency</title>
+    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=11" />
   </head>
-  <body>
-    <header class="site-header">
+  <body class="home-page">
+    <header class="site-header" id="top">
       <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand" href="#top" aria-label="Bits3 home">
-          <img src="assets/logo-light.png" alt="Bits3 logo" data-media-key="logo-light" />
+        <a class="brand" href="/" aria-label="innovative axes home">
+          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span>
           <span></span>
         </button>
         <div class="nav-links" id="nav-links">
-          <a href="#top">Home</a>
-          <a href="about.html">About us</a>
-          <a href="#services">Services</a>
-          <a href="#portfolio">Our portfolio</a>
-          <a href="#contact">Contact us</a>
+          <a href="/" data-content-key="nav.home">Home</a>
+          <a href="about.html" data-content-key="nav.about">About</a>
+          <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
+          <span data-custom-nav></span>
+          <a href="contact.html" data-content-key="nav.contact">Contact</a>
+          <a class="button button-nav" href="#cta" data-content-key="nav.cta">Get Started</a>
         </div>
       </nav>
     </header>
 
-    <main id="top">
-      <section class="hero section-dark">
-        <div class="hero-copy">
-          <p class="eyebrow">Bits3 digital systems studio</p>
-          <h1>Build the software your business keeps imagining.</h1>
-          <p>
-            Apps, ERP platforms, AI automation, WhatsApp API flows, and technical consultation
-            shaped into clean, reliable systems.
-          </p>
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="hero-badge" data-content-key="hero.badge">Digital Transformation Agency</span>
+            <h1 data-content-key="hero.title">Transforming Business Through Innovation</h1>
+            <p data-content-key="hero.body">
+              We build the digital backbone for the world's most ambitious companies, combining deep
+              strategy with cutting-edge engineering.
+            </p>
+          </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Start a project</a>
-            <a class="button button-secondary" href="#services">Explore services</a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <img class="hero-logo" src="assets/logo-dark.png" alt="" data-media-key="hero-logo" />
-          <div class="orbital-panel panel-a">
-            <span>ERP</span>
-            <strong>Operations</strong>
-          </div>
-          <div class="orbital-panel panel-b">
-            <span>AI</span>
-            <strong>Automation</strong>
-          </div>
-          <div class="orbital-panel panel-c">
-            <span>API</span>
-            <strong>WhatsApp</strong>
+            <a class="button button-primary" href="solutions.html" data-content-key="hero.ctaPrimary">Our Solutions</a>
+            <a class="button button-secondary" href="#cta" data-content-key="hero.ctaSecondary">Book a Strategy Session</a>
           </div>
         </div>
       </section>
 
-      <section class="intro" id="about">
-        <div class="intro-inner reveal">
-          <p>Bits3 turns fragmented business ideas into one dependable digital engine.</p>
-        </div>
-      </section>
-
-      <section class="product-stage section-light">
-        <div class="stage-copy reveal">
-          <p class="eyebrow">From idea to shipped product</p>
-          <h2>Interfaces that feel simple because the engineering is handled.</h2>
-          <p>
-            We design and develop mobile apps, web platforms, admin dashboards, and customer
-            portals with the discipline of a product team and the speed of a focused studio.
-          </p>
-        </div>
-        <div class="stage-media reveal">
-          <img src="assets/press-hello.png?v=4" alt="Glossy black Bits3 keycap with white symbol" data-media-key="hero-keycap" />
-        </div>
-      </section>
-
-      <section class="services" id="services">
-        <div class="section-heading reveal">
-          <p class="eyebrow">What we build</p>
-          <h2>Six focused services. One connected outcome.</h2>
-        </div>
-        <div class="service-grid">
-          <a class="service-card reveal" href="services/apps-development.html">
-            <span class="service-number">01</span>
-            <h3>Apps Development</h3>
-            <p>iOS, Android, and web applications with polished UX, scalable architecture, and launch-ready delivery.</p>
-          </a>
-          <a class="service-card reveal" href="services/erp-development.html">
-            <span class="service-number">02</span>
-            <h3>ERP Development</h3>
-            <p>Custom business platforms for inventory, finance, HR, approvals, sales, and operational visibility.</p>
-          </a>
-          <a class="service-card reveal" href="services/ai-agents-automation.html">
-            <span class="service-number">03</span>
-            <h3>AI Agents & Automation</h3>
-            <p>Practical AI workflows that reduce manual work, connect data, and keep your team moving faster.</p>
-          </a>
-          <a class="service-card reveal" href="services/website-development.html">
-            <span class="service-number">04</span>
-            <h3>Website Development</h3>
-            <p>Fast, elegant business websites, landing pages, and web experiences designed to convert and scale.</p>
-          </a>
-          <a class="service-card reveal" href="services/whatsapp-api.html">
-            <span class="service-number">05</span>
-            <h3>WhatsApp API</h3>
-            <p>Verified messaging, chatbots, notifications, lead capture, support flows, and CRM integrations.</p>
-          </a>
-          <a class="service-card service-card-wide reveal" href="services/technical-consultation.html">
-            <span class="service-number">06</span>
-            <h3>Technical Consultation</h3>
-            <p>Architecture, roadmap planning, vendor selection, system audits, and technical leadership for key decisions.</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="systems section-dark">
-        <div class="systems-copy reveal">
-          <p class="eyebrow">Designed as a system</p>
-          <h2>Every service connects to the next.</h2>
-          <p>
-            An app is stronger with automation. ERP is stronger with WhatsApp. Consultation is
-            stronger when it leads to shipped software. Bits3 builds the whole path with one
-            coherent technical foundation.
-          </p>
-        </div>
-        <div class="system-board reveal" aria-label="Connected Bits3 service system">
-          <div class="system-node active">Strategy</div>
-          <div class="system-node">Apps</div>
-          <div class="system-node">ERP</div>
-          <div class="system-node">AI</div>
-          <div class="system-node">WhatsApp</div>
-          <div class="system-node">Support</div>
-        </div>
-      </section>
-
-      <section class="process" id="process">
-        <div class="section-heading reveal">
-          <p class="eyebrow">How projects move</p>
-          <h2>Clear stages from first call to long-term growth.</h2>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <span>Discover</span>
-            <h3>Map the business reality.</h3>
-            <p>We clarify goals, current tools, users, data, risk, and what should happen first.</p>
+      <section class="stats-strip">
+        <div class="stats-grid">
+          <article class="stat-item">
+            <strong data-content-key="stats.1.value">20+</strong>
+            <span data-content-key="stats.1.label">Global Clients</span>
           </article>
-          <article class="timeline-item reveal">
-            <span>Design</span>
-            <h3>Shape the product.</h3>
-            <p>Flows, interfaces, technical architecture, integrations, and project scope become visible.</p>
+          <article class="stat-item">
+            <strong data-content-key="stats.2.value">20+</strong>
+            <span data-content-key="stats.2.label">Years Experience</span>
           </article>
-          <article class="timeline-item reveal">
-            <span>Build</span>
-            <h3>Ship in practical releases.</h3>
-            <p>We develop, test, integrate, and refine with progress you can review throughout the build.</p>
+          <article class="stat-item">
+            <strong data-content-key="stats.3.value">98%</strong>
+            <span data-content-key="stats.3.label">Satisfaction Rate</span>
           </article>
-          <article class="timeline-item reveal">
-            <span>Scale</span>
-            <h3>Improve with real usage.</h3>
-            <p>After launch, we optimize performance, add automations, and support the next stage.</p>
+          <article class="stat-item">
+            <strong data-content-key="stats.4.value">50+</strong>
+            <span data-content-key="stats.4.label">Proprietary Solutions</span>
           </article>
         </div>
       </section>
 
-      <section class="portfolio" id="portfolio">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Our portfolio</p>
-          <h2>Real projects we have successfully delivered for modern businesses.</h2>
+      <section class="services-section" id="solutions">
+        <div class="section-header">
+          <h2 data-content-key="services.title">What We Do</h2>
+          <p data-content-key="services.intro">Bridging the gap between strategy and execution.</p>
         </div>
-        <div class="service-grid portfolio-grid">
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/hadreen-application.html">
-            <span class="portfolio-card-media hadreen-card-media" aria-hidden="true" data-media-key="portfolio-hadreen">
-              <img src="assets/hadreen-application.png" alt="" data-media-key="portfolio-hadreen" />
-            </span>
-            <span class="service-number">01</span>
-            <h3>Hadreen Application</h3>
-            <p>A Saudi service marketplace app for laundry, mobile car wash, AC cleaning, sofa cleaning, payments, wallets, and providers.</p>
-          </a>
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/mortad-application.html">
-            <span class="portfolio-card-media mortad-card-media" aria-hidden="true" data-media-key="portfolio-mortad">
-              <img src="assets/bits3 mortad.png" alt="" data-media-key="portfolio-mortad" />
-            </span>
-            <span class="service-number">02</span>
-            <h3>Mortad Application</h3>
-            <p>An Oman car-rental platform connecting customers with rental offices, live car stock, booking, online payment, and delivery.</p>
-          </a>
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/sarha-app.html">
-            <span class="portfolio-card-media sarha-card-media" aria-hidden="true" data-media-key="portfolio-sarha">
-              <img src="assets/bits3 sarha.png" alt="" data-media-key="portfolio-sarha" />
-            </span>
-            <span class="service-number">03</span>
-            <h3>Sarha App</h3>
-            <p>An AI valuation app for Saudi Arabia that scans item photos and estimates average local market prices.</p>
-          </a>
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/alphagold-platform.html">
-            <span class="portfolio-card-media alphagold-card-media" aria-hidden="true" data-media-key="portfolio-alphagold">
-              <img src="assets/bits3 Alpha Gold.png" alt="" data-media-key="portfolio-alphagold" />
-            </span>
-            <span class="service-number">04</span>
-            <h3>AlphaGold Platform</h3>
-            <p>A gold trading platform for buying, selling, gifting, storing, and delivering real gold from authorized stores.</p>
-          </a>
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/clinical-platform.html">
-            <span class="portfolio-card-media clinical-card-media" aria-hidden="true" data-media-key="portfolio-clinical">
-              <img src="assets/bits3 Clinical.png" alt="" data-media-key="portfolio-clinical" />
-            </span>
-            <span class="service-number">05</span>
-            <h3>Clinical Platform</h3>
-            <p>A medical platform connecting patients with hospitals, insurance-covered doctors, and remote consultations worldwide.</p>
-          </a>
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/prime-trucks-erp.html">
-            <span class="portfolio-card-media prime-trucks-card-media" aria-hidden="true" data-media-key="portfolio-prime-trucks">
-              <img src="assets/bits3 Prime Trucks ERP.png" alt="" data-media-key="portfolio-prime-trucks" />
-            </span>
-            <span class="service-number">06</span>
-            <h3>Prime Trucks ERP</h3>
-            <p>An integrated ERP for a UAE client covering sales, finance, inventory, purchasing, and executive dashboards.</p>
-          </a>
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/jankia-perfumes-website.html">
-            <span class="portfolio-card-media jankia-card-media" aria-hidden="true" data-media-key="portfolio-jankia">
-              <img src="assets/bits3 Jankia Website.png" alt="" data-media-key="portfolio-jankia" />
-            </span>
-            <span class="service-number">07</span>
-            <h3>Jankia Perfumes Website</h3>
-            <p>An Oman perfume e-commerce marketplace with refined branding, Arabic shopping UX, product discovery, and multi-country sales.</p>
-          </a>
-          <a class="service-card portfolio-card portfolio-card-featured reveal" href="portfolio/housemaid-management-erp.html">
-            <span class="portfolio-card-media housemaid-card-media" aria-hidden="true" data-media-key="portfolio-housemaid">
-              <img src="assets/bits3 Housemaid ERP.png" alt="" data-media-key="portfolio-housemaid" />
-            </span>
-            <span class="service-number">08</span>
-            <h3>Housemaid Management ERP</h3>
-            <p>An Oman recruitment ERP for managing worker files, embassy procedures, contracts, WhatsApp updates, and finance.</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="contact section-light" id="contact">
-        <div class="contact-panel reveal">
-          <img src="assets/logo-dark.png" alt="Bits3 wordmark" data-media-key="contact-logo" />
-          <h2>Ready to build what comes next?</h2>
-          <p>Tell Bits3 what you want to create, automate, or improve.</p>
-          <div class="contact-layout">
-            <div class="contact-form-column">
-              <form class="contact-form" action="/api/contact" method="post">
-                <div class="form-row">
-                  <label>
-                    <span>Name</span>
-                    <input type="text" name="name" placeholder="Your name" required />
-                  </label>
-                  <label>
-                    <span>Email</span>
-                    <input type="email" name="email" placeholder="you@company.com" required />
-                  </label>
-                </div>
-                <div class="form-row">
-                  <label>
-                    <span>Phone</span>
-                    <input type="tel" name="phone" placeholder="+971 ..." />
-                  </label>
-                  <label>
-                    <span>Service</span>
-                    <select name="service" required>
-                      <option value="">Choose a service</option>
-                      <option>Apps Development</option>
-                      <option>ERP Development</option>
-                      <option>AI Agents & Automation</option>
-                      <option>Website Development</option>
-                      <option>WhatsApp API</option>
-                      <option>Technical Consultation</option>
-                    </select>
-                  </label>
-                </div>
-                <label>
-                  <span>Project brief</span>
-                  <textarea name="message" rows="5" placeholder="Tell us what you want to build, improve, or automate." required></textarea>
-                </label>
-                <button class="button button-primary" type="submit">Send an Inquiry</button>
-              </form>
-              <div class="form-success" role="status" aria-live="polite" hidden>
-                <span class="success-mark" aria-hidden="true">✓</span>
-                <h3>Thank you for contacting us.</h3>
-                <p>We received your inquiry and the Bits3 team will get back to you soon.</p>
+        <div class="services-grid">
+          <article class="service-card">
+            <figure class="service-media">
+              <img src="assets/services/service-cloud.png" alt="" data-media-key="service-cloud" />
+            </figure>
+            <div class="service-card-body">
+              <div class="service-copy">
+                <h3 data-content-key="services.1.title">Cloud Transformation</h3>
+                <p data-content-key="services.1.body">
+                  Scale your infrastructure with resilient cloud architectures designed for performance and cost-efficiency.
+                </p>
               </div>
-              <p class="form-error" role="alert" hidden>We could not send the message right now. Please email info@bits3.com.</p>
+              <a class="service-link" href="solution.html?service=cloud" data-content-key="services.1.link">Learn More →</a>
             </div>
-            <div class="contact-info">
-              <p class="eyebrow">Contact us</p>
-              <h3>Speak to our team.</h3>
-              <div class="contact-methods">
-                <a href="mailto:info@bits3.com">
-                  <span>Email</span>
-                  <strong>info@bits3.com</strong>
-                </a>
-                <a href="https://wa.me/971569818669" rel="noreferrer">
-                  <span>Phone</span>
-                  <strong>+971 569818669</strong>
-                </a>
-                <div>
-                  <span>Location</span>
-                  <strong>United Arab Emirates</strong>
-                </div>
+          </article>
+          <article class="service-card">
+            <figure class="service-media">
+              <img src="assets/services/service-ai.png" alt="" data-media-key="service-ai" />
+            </figure>
+            <div class="service-card-body">
+              <div class="service-copy">
+                <h3 data-content-key="services.2.title">AI &amp; Automation</h3>
+                <p data-content-key="services.2.body">
+                  Leverage modern machine learning to automate complex workflows and gain predictive business insights.
+                </p>
               </div>
+              <a class="service-link" href="solution.html?service=ai" data-content-key="services.2.link">Learn More →</a>
             </div>
+          </article>
+          <article class="service-card">
+            <figure class="service-media">
+              <img src="assets/services/service-digital.png" alt="" data-media-key="service-digital" />
+            </figure>
+            <div class="service-card-body">
+              <div class="service-copy">
+                <h3 data-content-key="services.3.title">Digital Strategy</h3>
+                <p data-content-key="services.3.body">
+                  Our expert consultants design the roadmap for your digital journey, ensuring alignment with business goals.
+                </p>
+              </div>
+              <a class="service-link" href="solution.html?service=digital" data-content-key="services.3.link">Learn More →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="partners-strip">
+        <p data-content-key="partners.1">PARTNER_1</p>
+        <p data-content-key="partners.2">PARTNER_2</p>
+        <p data-content-key="partners.3">PARTNER_3</p>
+        <p data-content-key="partners.4">PARTNER_4</p>
+        <p data-content-key="partners.5">PARTNER_5</p>
+      </section>
+
+      <section class="cases-section">
+        <div class="cases-header">
+          <div class="cases-heading">
+            <p class="cases-eyebrow" data-content-key="cases.eyebrow">Case Studies</p>
+            <h2 data-content-key="cases.title">Featured Solutions</h2>
           </div>
+          <a class="button button-outline" href="solutions.html" data-content-key="cases.cta">View All Work</a>
+        </div>
+        <div class="cases-grid">
+          <figure class="case-card">
+            <img src="assets/figma/case-study-1.png" alt="" data-media-key="case-study-1" />
+          </figure>
+          <figure class="case-card">
+            <img src="assets/figma/case-study-2.png" alt="" data-media-key="case-study-2" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="cta-section" id="cta">
+        <div class="cta-inner">
+          <h2 data-content-key="cta.title">Ready to Transform?</h2>
+          <p data-content-key="cta.body">
+            Join hundreds of companies that have scaled their operations with our digital solutions.
+          </p>
+          <a class="button button-primary" href="contact.html" data-content-key="cta.button">Start Your Journey</a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand">
-        <p>Bits3</p>
-        <span>2026 Bits3. All rights reserved.</span>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="/" aria-label="innovative axes home">
+            <img class="brand-logo" src="assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
+          </a>
+          <p data-content-key="footer.description">
+            Transforming legacy business into digital pioneers through elite engineering and strategic innovation.
+          </p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/company/innovative-axes" data-content-key="social.linkedin" data-content-attr="href" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-linkedin" aria-hidden="true"></span></a>
+            <a href="https://twitter.com/innovativeaxes" data-content-key="social.twitter" data-content-attr="href" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-twitter" aria-hidden="true"></span></a>
+            <a href="https://www.instagram.com/innovativeaxes" data-content-key="social.instagram" data-content-attr="href" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-instagram" aria-hidden="true"></span></a>
+            <a href="https://www.facebook.com/innovativeaxes" data-content-key="social.facebook" data-content-attr="href" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-facebook" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="footer-menus">
+          <div class="footer-menu">
+            <p class="footer-menu-title" data-content-key="footer.company.title">Company</p>
+            <a href="about.html" data-content-key="footer.company.1">About Us</a>
+            <a href="#" data-content-key="footer.company.2">Careers</a>
+            <a href="contact.html" data-content-key="footer.company.3">Contact</a>
+            <a href="#" data-content-key="footer.company.4">Press</a>
+          </div>
+          <div class="footer-menu">
+            <p class="footer-menu-title" data-content-key="footer.services.title">Services</p>
+            <a href="solutions.html" data-content-key="footer.services.1">Strategy</a>
+            <a href="solutions.html" data-content-key="footer.services.2">Engineering</a>
+            <a href="solutions.html" data-content-key="footer.services.3">AI/ML</a>
+            <a href="solutions.html" data-content-key="footer.services.4">Cloud</a>
+          </div>
+        </div>
       </div>
-      <div>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
+      <div class="footer-bottom">
+        <hr class="footer-divider" />
+        <div class="footer-legal">
+          <p data-content-key="footer.rights">© 2026 Innovative Axes. All rights reserved.</p>
+          <div class="footer-legal-links">
+            <a href="#" data-content-key="footer.privacy">Privacy Policy</a>
+            <a href="#" data-content-key="footer.terms">Terms of Service</a>
+          </div>
+        </div>
       </div>
     </footer>
 
-    <script src="media.js?v=1"></script>
-    <script src="script.js?v=38"></script>
+    <script src="content.js"></script>
+    <script src="media.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page | i-Axes</title>
+    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
+    <link rel="stylesheet" href="styles.css?v=8" />
+  </head>
+  <body data-page-slug="">
+    <header class="site-header site-header--solid">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="innovative axes home">
+          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="/" data-content-key="nav.home">Home</a>
+          <a href="about.html" data-content-key="nav.about">About</a>
+          <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
+          <span data-custom-nav></span>
+          <a href="contact.html" data-content-key="nav.contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-hero section-dark">
+        <p class="eyebrow" data-page-eyebrow>Page</p>
+        <h1 data-page-title>Loading...</h1>
+        <p class="page-lead" data-page-hero-title></p>
+      </section>
+      <section class="page-content section-light">
+        <div class="page-body" data-page-body></div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-dark">
+      <div class="footer-inner">
+        <img class="brand-logo" src="assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
+        <p data-content-key="footer.tagline">Business Strategy & Digital Transformation</p>
+        <p class="footer-rights" data-content-key="footer.rights">© 2026 Innovative Axes. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.body.dataset.pageSlug = window.location.pathname.split("/").pop();
+    </script>
+    <script src="content.js"></script>
+    <script src="media.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

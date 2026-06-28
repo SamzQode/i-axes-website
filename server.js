@@ -8,7 +8,7 @@ const apiRouter = require("./routes/api");
 const { ensureUploadDir } = require("./lib/storage");
 
 const app = express();
-const port = Number(process.env.PORT || 4174);
+const port = Number(process.env.PORT || 4175);
 const uploadDir = ensureUploadDir();
 
 app.use(express.urlencoded({ extended: false }));
@@ -33,6 +33,10 @@ app.get("/admin/setup", (_req, res) => {
   res.sendFile(path.join(__dirname, "admin", "setup.html"));
 });
 
+app.get("/p/:slug", (_req, res) => {
+  res.sendFile(path.join(__dirname, "page.html"));
+});
+
 app.listen(port, "0.0.0.0", () => {
-  console.log(`Bits3 website running on port ${port}`);
+  console.log(`i-Axes website running on port ${port}`);
 });

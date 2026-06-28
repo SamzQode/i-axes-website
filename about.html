@@ -5,145 +5,207 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="About Bits3: a UAE-founded digital solutions company specializing in apps, ERP systems, AI agents, automation, WhatsApp API, websites, and technical consultation."
+      content="Learn about innovative axes — our mission, vision, story, values, and leadership team."
+      data-content-key="aboutPage.meta.description"
     />
-    <title>About Us | Bits3</title>
-    <link rel="icon" href="assets/logo-light.png" />
-    <link rel="stylesheet" href="styles.css?v=23" />
+    <title>About Us | innovative axes</title>
+    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=11" />
   </head>
-  <body class="service-page">
+  <body class="about-us-page">
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand" href="index.html#top" aria-label="Bits3 home">
-          <img src="assets/logo-light.png" alt="Bits3 logo" />
+        <a class="brand" href="/" aria-label="innovative axes home">
+          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span>
           <span></span>
         </button>
         <div class="nav-links" id="nav-links">
-          <a href="index.html#top">Home</a>
-          <a href="about.html">About us</a>
-          <a href="index.html#services">Services</a>
-          <a href="index.html#portfolio">Our portfolio</a>
-          <a href="index.html#contact">Contact us</a>
+          <a href="/" data-content-key="nav.home">Home</a>
+          <a href="about.html" class="is-active" aria-current="page" data-content-key="nav.about">About</a>
+          <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
+          <span data-custom-nav></span>
+          <a href="contact.html" data-content-key="nav.contact">Contact</a>
+          <a class="button button-nav" href="contact.html" data-content-key="nav.cta">Get Started</a>
         </div>
       </nav>
     </header>
 
-    <main>
-      <section class="service-hero">
-        <div class="service-hero-inner">
-          <p class="eyebrow">About Bits3</p>
-          <h1>A UAE-founded digital solutions company built for modern businesses.</h1>
-          <p>
-            Founded in the United Arab Emirates in 2026, Bits3 specializes in digital solutions
-            that help companies design, build, automate, and operate better software systems.
+    <main class="about-main">
+      <section class="about-hero-split">
+        <div class="about-hero-left">
+          <p class="section-eyebrow" data-content-key="aboutPage.hero.eyebrow">Our Mission</p>
+          <h1 data-content-key="aboutPage.hero.title">About Us</h1>
+          <p data-content-key="aboutPage.hero.lead">
+            To accelerate the world's transition to digital-native operations by delivering scalable innovation that drives measurable business impact.
           </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="index.html#contact">Start a project</a>
-            <a class="button button-secondary" href="index.html#portfolio">View portfolio</a>
-            <a class="button button-secondary" href="index.html#top">Back home</a>
-          </div>
         </div>
-      </section>
-
-      <section class="service-detail">
-        <div class="service-detail-grid">
-          <div>
-            <p class="eyebrow">Company brief</p>
-            <h2>We turn business ideas into practical digital products and connected systems.</h2>
-            <p class="lead">
-              Bits3 works with organizations that need reliable software, cleaner operations, and
-              smarter customer experiences. Our focus is not only to build screens, but to create
-              digital foundations that support daily work, growth, and long-term improvement.
-            </p>
-          </div>
-          <div class="capability-grid">
-            <article class="capability-card">
-              <h3>UAE roots</h3>
-              <p>Founded in 2026 in the UAE with a focus on serving ambitious regional businesses.</p>
-            </article>
-            <article class="capability-card">
-              <h3>Digital solutions</h3>
-              <p>We design and develop software systems that connect teams, customers, data, and operations.</p>
-            </article>
-            <article class="capability-card">
-              <h3>Product mindset</h3>
-              <p>Every project is shaped around usability, maintainability, performance, and business value.</p>
-            </article>
-            <article class="capability-card">
-              <h3>Long-term partner</h3>
-              <p>We support clients from early idea and planning through launch, iteration, and growth.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="tech-stack">
-        <h2>Our services cover the digital systems companies need to operate and scale.</h2>
-        <div class="tech-list">
-          <span>Apps development</span>
-          <span>Website development</span>
-          <span>ERP development</span>
-          <span>AI agents</span>
-          <span>Automation</span>
-          <span>WhatsApp API</span>
-          <span>CRM integrations</span>
-          <span>Admin dashboards</span>
-          <span>Backend systems</span>
-          <span>Technical consultation</span>
-          <span>Product strategy</span>
-          <span>System architecture</span>
-        </div>
-      </section>
-
-      <section class="service-detail">
-        <div class="service-detail-grid">
-          <div>
-            <p class="eyebrow">Mission and vision</p>
-            <h2>Clear technology, useful products, and measurable business progress.</h2>
-            <p class="lead">
-              Our work is guided by a simple belief: digital systems should make business easier to
-              run, not harder to understand.
-            </p>
-          </div>
-          <div class="capability-grid">
-            <article class="capability-card">
-              <h3>Mission</h3>
-              <p>To help companies transform ideas, workflows, and customer needs into reliable digital products that improve daily operations and unlock growth.</p>
-            </article>
-            <article class="capability-card">
-              <h3>Vision</h3>
-              <p>To become a trusted regional technology partner for businesses that want elegant, scalable, and intelligent digital solutions.</p>
-            </article>
-            <article class="capability-card">
-              <h3>How we work</h3>
-              <p>We combine business understanding, UI/UX thinking, strong engineering, and practical automation into one delivery approach.</p>
-            </article>
-            <article class="capability-card">
-              <h3>What we value</h3>
-              <p>Clarity, reliability, speed, good design, honest consultation, and systems that continue to serve after launch.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="service-cta">
-        <div class="service-cta-inner">
-          <h2>Let us build the next digital system for your business.</h2>
-          <p>
-            From apps and ERP platforms to AI automation and WhatsApp API integrations, Bits3 can
-            help you move from idea to a dependable product.
+        <div class="about-hero-right">
+          <h2 data-content-key="aboutPage.hero.visionTitle">Our Vision</h2>
+          <p data-content-key="aboutPage.hero.visionBody">
+            We envision a future where technology isn't a hurdle but a catalyst. Every organization we partner with becomes a leader in its respective category through the axes of intelligence, scale, and design.
           </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="index.html#contact">Contact Bits3</a>
-            <a class="button button-secondary" href="index.html#services">Explore services</a>
-          </div>
         </div>
+      </section>
+
+      <section class="about-story">
+        <div class="about-story-header">
+          <p class="section-eyebrow" data-content-key="aboutPage.story.eyebrow">Established 2009</p>
+          <h2 data-content-key="aboutPage.story.title">Our Story</h2>
+        </div>
+        <div class="about-story-grid">
+          <div class="about-story-copy">
+            <p data-content-key="aboutPage.story.p1">
+              Innovative Axes began as a small boutique consultancy in San Francisco with a single premise: that software should work as hard as the people who use it. Over fifteen years, we've grown into a global transformation powerhouse.
+            </p>
+            <p data-content-key="aboutPage.story.p2">
+              We've navigated the transition from cloud-first to AI-native, always keeping our focus on the human impact of technological change. Today, we serve Fortune 500s and rapid-growth unicorns alike.
+            </p>
+            <a class="button button-outline" href="#" data-content-key="aboutPage.story.cta">Read Our Manifesto</a>
+          </div>
+          <figure class="about-story-media">
+            <img src="assets/figma/about-story.png" alt="" data-media-key="about-story" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="about-mv-cards">
+        <article class="about-mv-card about-mv-card--dark">
+          <img src="assets/figma/icon-target.png" alt="" class="about-mv-icon" data-media-key="icon-target" />
+          <h3 data-content-key="aboutPage.mission.title">Our Mission</h3>
+          <p data-content-key="aboutPage.mission.body">
+            To empower businesses through precision-engineered technology that solves real-world challenges at scale.
+          </p>
+        </article>
+        <article class="about-mv-card about-mv-card--light">
+          <img src="assets/figma/icon-eye.png" alt="" class="about-mv-icon" data-media-key="icon-eye" />
+          <h3 data-content-key="aboutPage.vision.title">Our Vision</h3>
+          <p data-content-key="aboutPage.vision.body">
+            Defining the future of enterprise agility by making digital transformation a standard rather than a goal.
+          </p>
+        </article>
+      </section>
+
+      <section class="about-values">
+        <h2 class="about-values-title" data-content-key="aboutPage.values.title">Core Values</h2>
+        <div class="about-values-grid">
+          <article class="value-item">
+            <div class="value-icon-wrap">
+              <img src="assets/figma/icon-atom.png" alt="" data-media-key="icon-atom-1" />
+            </div>
+            <p data-content-key="aboutPage.values.1">Integrity</p>
+          </article>
+          <article class="value-item">
+            <div class="value-icon-wrap">
+              <img src="assets/figma/icon-atom.png" alt="" data-media-key="icon-atom-2" />
+            </div>
+            <p data-content-key="aboutPage.values.2">Innovation</p>
+          </article>
+          <article class="value-item">
+            <div class="value-icon-wrap">
+              <img src="assets/figma/icon-atom.png" alt="" data-media-key="icon-atom-3" />
+            </div>
+            <p data-content-key="aboutPage.values.3">Impact</p>
+          </article>
+          <article class="value-item">
+            <div class="value-icon-wrap">
+              <img src="assets/figma/icon-brain.png" alt="" data-media-key="icon-brain" />
+            </div>
+            <p data-content-key="aboutPage.values.4">Intelligence</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-team">
+        <h2 class="about-team-title" data-content-key="aboutPage.team.title">Leadership Team</h2>
+        <div class="about-team-grid">
+          <article class="team-card">
+            <img src="assets/figma/about-team-1.png" alt="" data-media-key="about-team-1" />
+            <div class="team-meta">
+              <h3 data-content-key="aboutPage.team.1.name">Marcus Chen</h3>
+              <p data-content-key="aboutPage.team.1.role">CEO &amp; Founder</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <img src="assets/figma/about-team-2.png" alt="" data-media-key="about-team-2" />
+            <div class="team-meta">
+              <h3 data-content-key="aboutPage.team.2.name">Elena Rodriguez</h3>
+              <p data-content-key="aboutPage.team.2.role">Chief Technology Officer</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <img src="assets/figma/about-team-3.png" alt="" data-media-key="about-team-3" />
+            <div class="team-meta">
+              <h3 data-content-key="aboutPage.team.3.name">Sarah Jenkins</h3>
+              <p data-content-key="aboutPage.team.3.role">VP of Strategy</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="awards-strip">
+        <p data-content-key="aboutPage.awards.1">Fast 500</p>
+        <p data-content-key="aboutPage.awards.2">Stevie Gold</p>
+        <p data-content-key="aboutPage.awards.3">Clutch Top Dev</p>
+        <p data-content-key="aboutPage.awards.4">AWS Partner</p>
       </section>
     </main>
 
-    <script src="script.js?v=23"></script>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="/" aria-label="innovative axes home">
+            <img class="brand-logo" src="assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
+          </a>
+          <p data-content-key="footer.description">
+            Transforming legacy business into digital pioneers through elite engineering and strategic innovation.
+          </p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/company/innovative-axes" data-content-key="social.linkedin" data-content-attr="href" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-linkedin" aria-hidden="true"></span></a>
+            <a href="https://twitter.com/innovativeaxes" data-content-key="social.twitter" data-content-attr="href" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-twitter" aria-hidden="true"></span></a>
+            <a href="https://www.instagram.com/innovativeaxes" data-content-key="social.instagram" data-content-attr="href" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-instagram" aria-hidden="true"></span></a>
+            <a href="https://www.facebook.com/innovativeaxes" data-content-key="social.facebook" data-content-attr="href" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><span class="ia-icon ia-icon-facebook" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="footer-menus">
+          <div class="footer-menu">
+            <p class="footer-menu-title" data-content-key="footer.company.title">Company</p>
+            <a href="about.html" data-content-key="footer.company.1">About Us</a>
+            <a href="#" data-content-key="footer.company.2">Careers</a>
+            <a href="contact.html" data-content-key="footer.company.3">Contact</a>
+            <a href="#" data-content-key="footer.company.4">Press</a>
+          </div>
+          <div class="footer-menu">
+            <p class="footer-menu-title" data-content-key="footer.services.title">Services</p>
+            <a href="solutions.html" data-content-key="footer.services.1">Strategy</a>
+            <a href="solutions.html" data-content-key="footer.services.2">Engineering</a>
+            <a href="solutions.html" data-content-key="footer.services.3">AI/ML</a>
+            <a href="solutions.html" data-content-key="footer.services.4">Cloud</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <hr class="footer-divider" />
+        <div class="footer-legal">
+          <p data-content-key="footer.rights">© 2026 Innovative Axes. All rights reserved.</p>
+          <div class="footer-legal-links">
+            <a href="#" data-content-key="footer.privacy">Privacy Policy</a>
+            <a href="#" data-content-key="footer.terms">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="content.js"></script>
+    <script src="media.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

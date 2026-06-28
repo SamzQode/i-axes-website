@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bits3 Admin</title>
+    <title>i-Axes Admin</title>
     <link rel="stylesheet" href="/admin/admin.css" />
   </head>
   <body data-page="dashboard" class="admin-shell">
     <header class="admin-header">
       <div>
-        <p class="eyebrow">Bits3 Admin</p>
+        <p class="eyebrow">i-Axes Admin</p>
         <h1 id="page-title">Contact submissions</h1>
       </div>
       <div class="admin-header-actions">
@@ -20,6 +20,8 @@
 
     <nav class="admin-tabs">
       <button id="tab-submissions" class="tab-button active">Submissions</button>
+      <button id="tab-content" class="tab-button">Content</button>
+      <button id="tab-pages" class="tab-button">Pages</button>
       <button id="tab-media" class="tab-button">Media</button>
     </nav>
 
@@ -36,6 +38,83 @@
             <div id="inbox-list" class="inbox-list"></div>
           </section>
           <section class="panel" id="submission-detail"></section>
+        </div>
+      </section>
+
+      <section id="view-content" hidden>
+        <div class="content-layout">
+          <aside class="panel content-groups">
+            <div class="panel-header">Sections</div>
+            <div id="content-group-list" class="content-group-list"></div>
+          </aside>
+          <section class="panel">
+            <div class="panel-header">
+              <span id="content-group-title">Select a section</span>
+              <button id="save-content" disabled>Save changes</button>
+            </div>
+            <form id="content-form" class="content-form"></form>
+            <p id="content-message" class="success"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-pages" hidden>
+        <div class="pages-layout">
+          <section class="panel">
+            <div class="panel-header">
+              <span>Custom pages</span>
+              <button id="new-page-button">New page</button>
+            </div>
+            <div id="pages-list" class="pages-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">Page editor</div>
+            <form id="page-form" class="page-form">
+              <input type="hidden" id="page-id" name="id" />
+              <label>
+                Slug
+                <input type="text" id="page-slug" name="slug" placeholder="careers" required />
+              </label>
+              <label>
+                Title
+                <input type="text" id="page-title-input" name="title" required />
+              </label>
+              <label>
+                Eyebrow
+                <input type="text" id="page-eyebrow" name="eyebrow" />
+              </label>
+              <label>
+                Hero title
+                <input type="text" id="page-hero-title" name="heroTitle" />
+              </label>
+              <label>
+                Body
+                <textarea id="page-body" name="body" rows="10"></textarea>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="page-show-nav" name="showInNav" />
+                Show in navigation
+              </label>
+              <label>
+                Navigation label
+                <input type="text" id="page-nav-label" name="navLabel" />
+              </label>
+              <label>
+                Navigation order
+                <input type="number" id="page-nav-order" name="navOrder" value="0" />
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="page-published" name="published" checked />
+                Published
+              </label>
+              <p id="page-form-error" class="error"></p>
+              <p id="page-form-success" class="success"></p>
+              <div class="page-form-actions">
+                <button type="submit" id="save-page-button">Save page</button>
+                <button type="button" class="secondary" id="delete-page-button">Delete page</button>
+              </div>
+            </form>
+          </section>
         </div>
       </section>
 

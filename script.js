@@ -1,69 +1,72 @@
-const nav = document.querySelector(".nav-shell");
+const navLinksContainer = document.querySelector(".nav-links");
 const menuButton = document.querySelector(".menu-button");
 const navLinks = document.querySelectorAll(".nav-links a");
+const siteHeader = document.querySelector(".site-header");
 
 menuButton?.addEventListener("click", () => {
-  const isOpen = nav?.classList.toggle("is-open") ?? false;
+  const isOpen = navLinksContainer?.classList.toggle("open") ?? false;
   menuButton.setAttribute("aria-expanded", String(isOpen));
 });
 
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
-    nav?.classList.remove("is-open");
+    navLinksContainer?.classList.remove("open");
     menuButton?.setAttribute("aria-expanded", "false");
   });
 });
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.16 }
-);
+function initHeaderScroll() {
+  if (!siteHeader) return;
 
-document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  const updateHeader = () => {
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
 
-const contactForm = document.querySelector(".contact-form");
-const formSuccess = document.querySelector(".form-success");
-const contactPanel = document.querySelector(".contact-panel");
-const formError = document.querySelector(".form-error");
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+}
+
+initHeaderScroll();
+
+const contactForm = document.getElementById("contact-form");
+const contactMessage = document.getElementById("contact-message");
 
 contactForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  formError.hidden = true;
+  if (!contactMessage) return;
+
+  contactMessage.textContent = "";
+  contactMessage.className = "form-message";
 
   const submitButton = contactForm.querySelector("button[type='submit']");
   submitButton.disabled = true;
+  const defaultLabel = submitButton.textContent.trim();
   submitButton.textContent = "Sending...";
 
   try {
     const formData = new FormData(contactForm);
     const payload = Object.fromEntries(formData.entries());
 
-    const response = await fetch(contactForm.action, {
+    const response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
 
+    const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error("Contact form failed.");
+      throw new Error(data.message || "Contact form failed.");
     }
 
     contactForm.reset();
-    contactPanel?.classList.add("is-submitted");
-    if (formSuccess) {
-      formSuccess.hidden = false;
-    }
+    contactMessage.textContent = data.message || "Thank you for contacting us.";
+    contactMessage.classList.add("success");
   } catch (error) {
-    formError.hidden = false;
+    contactMessage.textContent =
+      error instanceof Error ? error.message : "We could not send your message right now.";
+    contactMessage.classList.add("error");
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Send an Inquiry";
+    submitButton.textContent = defaultLabel;
   }
 });
