@@ -151,9 +151,11 @@ function pick(content, serviceId, field, fallback) {
 async function loadSolutionDetail() {
   const serviceId = getServiceId();
   const config = SOLUTION_SERVICES[serviceId];
+  const locale = window.iAxesI18n?.getLocale?.() || "en";
+  const solutionsPath = locale === "ar" ? "/ar/solutions.html" : "/solutions.html";
 
   if (!config) {
-    window.location.replace("solutions.html");
+    window.location.replace(solutionsPath);
     return;
   }
 
@@ -162,7 +164,7 @@ async function loadSolutionDetail() {
 
   try {
     const [contentResponse, mediaResponse] = await Promise.all([
-      fetch("/api/content"),
+      fetch(`/api/content?locale=${locale}`),
       fetch("/api/media"),
     ]);
     if (contentResponse.ok) {
@@ -196,6 +198,17 @@ async function loadSolutionDetail() {
   const metaEl = document.querySelector("[data-solution-meta]");
   if (metaEl) metaEl.content = meta;
 
+  const ogTitle = document.querySelector("[data-og-title]");
+  const ogDescription = document.querySelector("[data-og-description]");
+  const twitterTitle = document.querySelector("[data-twitter-title]");
+  const twitterDescription = document.querySelector("[data-twitter-description]");
+  const pageTitle = `${title} | innovative axes`;
+
+  if (ogTitle) ogTitle.content = pageTitle;
+  if (ogDescription) ogDescription.content = summary;
+  if (twitterTitle) twitterTitle.content = pageTitle;
+  if (twitterDescription) twitterDescription.content = summary;
+
   const setText = (selector, value) => {
     const el = document.querySelector(selector);
     if (el) el.textContent = value;
@@ -213,6 +226,14 @@ async function loadSolutionDetail() {
   setText("[data-solution-cap3]", cap3);
   setText("[data-solution-cap4]", cap4);
   setText("[data-solution-cta]", cta);
+
+  setText("[data-ui-breadcrumb-solutions]", content["ui.breadcrumb.solutions"] || "Solutions");
+  setText("[data-ui-all-solutions]", content["ui.allSolutions"] || "← All Solutions");
+
+  const breadcrumbLink = document.querySelector("[data-solution-breadcrumb-link]");
+  if (breadcrumbLink) breadcrumbLink.href = solutionsPath;
+  const allSolutionsLink = document.querySelector("[data-ui-all-solutions-link]");
+  if (allSolutionsLink) allSolutionsLink.href = solutionsPath;
 
   const img = document.querySelector("[data-solution-image]");
   if (img) {

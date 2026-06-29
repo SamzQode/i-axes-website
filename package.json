@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node server.js",
+    "dev": "node scripts/generate-ar-pages.js && node server.js",
     "start": "node server.js",
-    "build": "node -e \"console.log('No build step required')\""
+    "build": "node scripts/generate-ar-pages.js",
+    "prestart": "node scripts/generate-ar-pages.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -270,10 +270,11 @@ router.delete("/admin/submissions/:id", async (req, res) => {
   }
 });
 
-router.get("/content", async (_req, res) => {
+router.get("/content", async (req, res) => {
   try {
-    const content = await getPublicContentMap();
-    return res.json({ content });
+    const locale = req.query.locale === "ar" ? "ar" : "en";
+    const content = await getPublicContentMap(locale);
+    return res.json({ content, locale });
   } catch (error) {
     console.error("Failed to load content:", error);
     return res.status(500).json({ error: "Failed to load content" });

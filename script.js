@@ -35,13 +35,17 @@ contactForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!contactMessage) return;
 
+  const locale = document.documentElement.lang || "en";
+
   contactMessage.textContent = "";
   contactMessage.className = "form-message";
 
   const submitButton = contactForm.querySelector("button[type='submit']");
   submitButton.disabled = true;
   const defaultLabel = submitButton.textContent.trim();
-  submitButton.textContent = "Sending...";
+  const sendingLabel =
+    submitButton.dataset.sendingLabel || (locale === "ar" ? "جارٍ الإرسال..." : "Sending...");
+  submitButton.textContent = sendingLabel;
 
   try {
     const formData = new FormData(contactForm);

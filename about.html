@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        var p = location.pathname;
+        if (p === "/ar" || p.startsWith("/ar/")) {
+          document.documentElement.lang = "ar";
+          document.documentElement.dir = "rtl";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -9,20 +18,33 @@
       data-content-key="aboutPage.meta.description"
     />
     <title>About Us | innovative axes</title>
-    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="innovative axes" />
+    <meta property="og:title" content="About Us | innovative axes" />
+    <meta property="og:description" content="Learn about innovative axes — our mission, vision, story, and values." data-content-key="aboutPage.meta.description" />
+    <meta property="og:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="innovative axes — Transforming Business Through Innovation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About Us | innovative axes" />
+    <meta name="twitter:description" content="Learn about innovative axes — our mission, vision, story, and values." data-content-key="aboutPage.meta.description" />
+    <meta name="twitter:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <link rel="apple-touch-icon" href="/assets/og-thumbnail.png" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="/styles.css?v=17" />
   </head>
   <body class="about-us-page">
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
         <a class="brand" href="/" aria-label="innovative axes home">
-          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
+          <img class="brand-logo" src="/assets/logo-ia.png" alt="innovative axes" data-media-key="logo-dark" />
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span>
@@ -30,11 +52,12 @@
         </button>
         <div class="nav-links" id="nav-links">
           <a href="/" data-content-key="nav.home">Home</a>
-          <a href="about.html" class="is-active" aria-current="page" data-content-key="nav.about">About</a>
-          <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
+          <a href="/about.html" class="is-active" aria-current="page" data-content-key="nav.about">About</a>
+          <a href="/solutions.html" data-content-key="nav.solutions">Solutions</a>
           <span data-custom-nav></span>
-          <a href="contact.html" data-content-key="nav.contact">Contact</a>
-          <a class="button button-nav" href="contact.html" data-content-key="nav.cta">Get Started</a>
+          <span data-lang-switch></span>
+          <a href="/contact.html" data-content-key="nav.contact">Contact</a>
+          <a class="button button-nav" href="/contact.html" data-content-key="nav.cta">Get Started</a>
         </div>
       </nav>
     </header>
@@ -72,21 +95,21 @@
             <a class="button button-outline" href="#" data-content-key="aboutPage.story.cta">Read Our Manifesto</a>
           </div>
           <figure class="about-story-media">
-            <img src="assets/figma/about-story.png" alt="" data-media-key="about-story" />
+            <img src="/assets/figma/about-story.png" alt="" data-media-key="about-story" />
           </figure>
         </div>
       </section>
 
       <section class="about-mv-cards">
         <article class="about-mv-card about-mv-card--dark">
-          <img src="assets/figma/icon-target.png" alt="" class="about-mv-icon" data-media-key="icon-target" />
+          <img src="/assets/figma/icon-target.png" alt="" class="about-mv-icon" data-media-key="icon-target" />
           <h3 data-content-key="aboutPage.mission.title">Our Mission</h3>
           <p data-content-key="aboutPage.mission.body">
             To empower businesses through precision-engineered technology that solves real-world challenges at scale.
           </p>
         </article>
         <article class="about-mv-card about-mv-card--light">
-          <img src="assets/figma/icon-eye.png" alt="" class="about-mv-icon" data-media-key="icon-eye" />
+          <img src="/assets/figma/icon-eye.png" alt="" class="about-mv-icon" data-media-key="icon-eye" />
           <h3 data-content-key="aboutPage.vision.title">Our Vision</h3>
           <p data-content-key="aboutPage.vision.body">
             Defining the future of enterprise agility by making digital transformation a standard rather than a goal.
@@ -98,51 +121,52 @@
         <h2 class="about-values-title" data-content-key="aboutPage.values.title">Core Values</h2>
         <div class="about-values-grid">
           <article class="value-item">
-            <div class="value-icon-wrap">
-              <img src="assets/figma/icon-atom.png" alt="" data-media-key="icon-atom-1" />
+            <div class="value-icon-wrap" aria-hidden="true">
+              <span class="ia-icon ia-icon-shield"></span>
             </div>
             <p data-content-key="aboutPage.values.1">Integrity</p>
           </article>
           <article class="value-item">
-            <div class="value-icon-wrap">
-              <img src="assets/figma/icon-atom.png" alt="" data-media-key="icon-atom-2" />
+            <div class="value-icon-wrap" aria-hidden="true">
+              <span class="ia-icon ia-icon-lightbulb"></span>
             </div>
             <p data-content-key="aboutPage.values.2">Innovation</p>
           </article>
           <article class="value-item">
-            <div class="value-icon-wrap">
-              <img src="assets/figma/icon-atom.png" alt="" data-media-key="icon-atom-3" />
+            <div class="value-icon-wrap" aria-hidden="true">
+              <span class="ia-icon ia-icon-target"></span>
             </div>
             <p data-content-key="aboutPage.values.3">Impact</p>
           </article>
           <article class="value-item">
-            <div class="value-icon-wrap">
-              <img src="assets/figma/icon-brain.png" alt="" data-media-key="icon-brain" />
+            <div class="value-icon-wrap" aria-hidden="true">
+              <span class="ia-icon ia-icon-brain"></span>
             </div>
             <p data-content-key="aboutPage.values.4">Intelligence</p>
           </article>
         </div>
       </section>
 
-      <section class="about-team">
+      <!-- Leadership Team — hidden for now; remove `about-team--hidden` to show again -->
+      <section class="about-team about-team--hidden">
         <h2 class="about-team-title" data-content-key="aboutPage.team.title">Leadership Team</h2>
         <div class="about-team-grid">
           <article class="team-card">
-            <img src="assets/figma/about-team-1.png" alt="" data-media-key="about-team-1" />
+            <img src="/assets/figma/about-team-1.png" alt="" data-media-key="about-team-1" />
             <div class="team-meta">
               <h3 data-content-key="aboutPage.team.1.name">Marcus Chen</h3>
               <p data-content-key="aboutPage.team.1.role">CEO &amp; Founder</p>
             </div>
           </article>
           <article class="team-card">
-            <img src="assets/figma/about-team-2.png" alt="" data-media-key="about-team-2" />
+            <img src="/assets/figma/about-team-2.png" alt="" data-media-key="about-team-2" />
             <div class="team-meta">
               <h3 data-content-key="aboutPage.team.2.name">Elena Rodriguez</h3>
               <p data-content-key="aboutPage.team.2.role">Chief Technology Officer</p>
             </div>
           </article>
           <article class="team-card">
-            <img src="assets/figma/about-team-3.png" alt="" data-media-key="about-team-3" />
+            <img src="/assets/figma/about-team-3.png" alt="" data-media-key="about-team-3" />
             <div class="team-meta">
               <h3 data-content-key="aboutPage.team.3.name">Sarah Jenkins</h3>
               <p data-content-key="aboutPage.team.3.role">VP of Strategy</p>
@@ -163,7 +187,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand brand-footer" href="/" aria-label="innovative axes home">
-            <img class="brand-logo" src="assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
+            <img class="brand-logo" src="/assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
           </a>
           <p data-content-key="footer.description">
             Transforming legacy business into digital pioneers through elite engineering and strategic innovation.
@@ -178,17 +202,17 @@
         <div class="footer-menus">
           <div class="footer-menu">
             <p class="footer-menu-title" data-content-key="footer.company.title">Company</p>
-            <a href="about.html" data-content-key="footer.company.1">About Us</a>
+            <a href="/about.html" data-content-key="footer.company.1">About Us</a>
             <a href="#" data-content-key="footer.company.2">Careers</a>
-            <a href="contact.html" data-content-key="footer.company.3">Contact</a>
+            <a href="/contact.html" data-content-key="footer.company.3">Contact</a>
             <a href="#" data-content-key="footer.company.4">Press</a>
           </div>
           <div class="footer-menu">
             <p class="footer-menu-title" data-content-key="footer.services.title">Services</p>
-            <a href="solutions.html" data-content-key="footer.services.1">Strategy</a>
-            <a href="solutions.html" data-content-key="footer.services.2">Engineering</a>
-            <a href="solutions.html" data-content-key="footer.services.3">AI/ML</a>
-            <a href="solutions.html" data-content-key="footer.services.4">Cloud</a>
+            <a href="/solutions.html" data-content-key="footer.services.1">Strategy</a>
+            <a href="/solutions.html" data-content-key="footer.services.2">Engineering</a>
+            <a href="/solutions.html" data-content-key="footer.services.3">AI/ML</a>
+            <a href="/solutions.html" data-content-key="footer.services.4">Cloud</a>
           </div>
         </div>
       </div>
@@ -204,8 +228,9 @@
       </div>
     </footer>
 
-    <script src="content.js"></script>
-    <script src="media.js"></script>
-    <script src="script.js"></script>
+    <script src="/i18n.js"></script>
+    <script src="/content.js"></script>
+    <script src="/media.js"></script>
+    <script src="/script.js"></script>
   </body>
 </html>

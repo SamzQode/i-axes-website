@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        var p = location.pathname;
+        if (p === "/ar" || p.startsWith("/ar/")) {
+          document.documentElement.lang = "ar";
+          document.documentElement.dir = "rtl";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -9,20 +18,33 @@
       data-content-key="contactPage.meta.description"
     />
     <title>Contact Us | innovative axes</title>
-    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="innovative axes" />
+    <meta property="og:title" content="Contact Us | innovative axes" />
+    <meta property="og:description" content="Get in touch with innovative axes — our global team is ready to help you scale." data-content-key="contactPage.meta.description" />
+    <meta property="og:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="innovative axes — Transforming Business Through Innovation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contact Us | innovative axes" />
+    <meta name="twitter:description" content="Get in touch with innovative axes — our global team is ready to help you scale." data-content-key="contactPage.meta.description" />
+    <meta name="twitter:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <link rel="apple-touch-icon" href="/assets/og-thumbnail.png" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="/styles.css?v=17" />
   </head>
   <body class="contact-page">
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
         <a class="brand" href="/" aria-label="innovative axes home">
-          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
+          <img class="brand-logo" src="/assets/logo-ia.png" alt="innovative axes" data-media-key="logo-dark" />
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span>
@@ -30,10 +52,11 @@
         </button>
         <div class="nav-links" id="nav-links">
           <a href="/" data-content-key="nav.home">Home</a>
-          <a href="about.html" data-content-key="nav.about">About</a>
-          <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
+          <a href="/about.html" data-content-key="nav.about">About</a>
+          <a href="/solutions.html" data-content-key="nav.solutions">Solutions</a>
           <span data-custom-nav></span>
-          <a href="contact.html" class="is-active" aria-current="page" data-content-key="nav.contact">Contact</a>
+          <span data-lang-switch></span>
+          <a href="/contact.html" class="is-active" aria-current="page" data-content-key="nav.contact">Contact</a>
           <a class="button button-nav" href="#contact-form-section" data-content-key="nav.cta">Get Started</a>
         </div>
       </nav>
@@ -104,12 +127,12 @@
               <span data-content-key="contactPage.form.subjectLabel">Subject</span>
               <select name="service" required>
                 <option value="" data-content-key="contactPage.form.subjectPlaceholder">Choose a service area</option>
-                <option value="Cloud & Infrastructure">Cloud &amp; Infrastructure</option>
-                <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
-                <option value="Digital Strategy & Consulting">Digital Strategy &amp; Consulting</option>
-                <option value="Cybersecurity">Cybersecurity</option>
-                <option value="Data Analytics & BI">Data Analytics &amp; BI</option>
-                <option value="Custom Software Development">Custom Software Development</option>
+                <option value="Cloud & Infrastructure" data-content-key="contactPage.form.service.cloud">Cloud &amp; Infrastructure</option>
+                <option value="AI & Machine Learning" data-content-key="contactPage.form.service.ai">AI &amp; Machine Learning</option>
+                <option value="Digital Strategy & Consulting" data-content-key="contactPage.form.service.digital">Digital Strategy &amp; Consulting</option>
+                <option value="Cybersecurity" data-content-key="contactPage.form.service.cybersecurity">Cybersecurity</option>
+                <option value="Data Analytics & BI" data-content-key="contactPage.form.service.analytics">Data Analytics &amp; BI</option>
+                <option value="Custom Software Development" data-content-key="contactPage.form.service.custom">Custom Software Development</option>
               </select>
             </label>
             <label>
@@ -124,7 +147,7 @@
               ></textarea>
             </label>
             <p class="form-message" id="contact-message"></p>
-            <button type="submit" class="button button-submit" data-content-key="contactPage.form.submit">
+            <button type="submit" class="button button-submit" data-content-key="contactPage.form.submit" data-sending-key="ui.form.sending">
               Send Message
             </button>
           </form>
@@ -228,7 +251,7 @@
       <section class="contact-map">
         <div class="contact-map-media">
           <img
-            src="assets/contact-map-hd.png"
+            src="/assets/contact-map-hd.png"
             srcset="assets/figma/contact-map.png 1536w, assets/contact-map-hd.png 4608w"
             sizes="100vw"
             alt="Global network map"
@@ -291,7 +314,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand brand-footer" href="/" aria-label="innovative axes home">
-            <img class="brand-logo" src="assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
+            <img class="brand-logo" src="/assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
           </a>
           <p data-content-key="footer.description">
             Transforming legacy business into digital pioneers through elite engineering and strategic innovation.
@@ -306,17 +329,17 @@
         <div class="footer-menus">
           <div class="footer-menu">
             <p class="footer-menu-title" data-content-key="footer.company.title">Company</p>
-            <a href="about.html" data-content-key="footer.company.1">About Us</a>
+            <a href="/about.html" data-content-key="footer.company.1">About Us</a>
             <a href="#" data-content-key="footer.company.2">Careers</a>
-            <a href="contact.html" data-content-key="footer.company.3">Contact</a>
+            <a href="/contact.html" data-content-key="footer.company.3">Contact</a>
             <a href="#" data-content-key="footer.company.4">Press</a>
           </div>
           <div class="footer-menu">
             <p class="footer-menu-title" data-content-key="footer.services.title">Services</p>
-            <a href="solutions.html" data-content-key="footer.services.1">Strategy</a>
-            <a href="solutions.html" data-content-key="footer.services.2">Engineering</a>
-            <a href="solutions.html" data-content-key="footer.services.3">AI/ML</a>
-            <a href="solutions.html" data-content-key="footer.services.4">Cloud</a>
+            <a href="/solutions.html" data-content-key="footer.services.1">Strategy</a>
+            <a href="/solutions.html" data-content-key="footer.services.2">Engineering</a>
+            <a href="/solutions.html" data-content-key="footer.services.3">AI/ML</a>
+            <a href="/solutions.html" data-content-key="footer.services.4">Cloud</a>
           </div>
         </div>
       </div>
@@ -332,8 +355,9 @@
       </div>
     </footer>
 
-    <script src="content.js"></script>
-    <script src="media.js"></script>
-    <script src="script.js"></script>
+    <script src="/i18n.js"></script>
+    <script src="/content.js"></script>
+    <script src="/media.js"></script>
+    <script src="/script.js"></script>
   </body>
 </html>

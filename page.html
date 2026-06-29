@@ -1,17 +1,39 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        var p = location.pathname;
+        if (p === "/ar" || p.startsWith("/ar/")) {
+          document.documentElement.lang = "ar";
+          document.documentElement.dir = "rtl";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page | i-Axes</title>
-    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <title>Page | innovative axes</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="innovative axes" />
+    <meta property="og:title" content="innovative axes" data-og-title />
+    <meta property="og:description" content="Transforming Business Through Innovation" data-og-description />
+    <meta property="og:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="innovative axes — Transforming Business Through Innovation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="innovative axes" data-twitter-title />
+    <meta name="twitter:description" content="Transforming Business Through Innovation" data-twitter-description />
+    <meta name="twitter:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <link rel="apple-touch-icon" href="assets/og-thumbnail.png" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css?v=17" />
   </head>
   <body data-page-slug="">
     <header class="site-header site-header--solid">
       <nav class="nav-shell" aria-label="Primary navigation">
         <a class="brand" href="/" aria-label="innovative axes home">
-          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
+          <img class="brand-logo" src="assets/logo-ia.png" alt="innovative axes" data-media-key="logo-dark" />
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span>
@@ -22,6 +44,7 @@
           <a href="about.html" data-content-key="nav.about">About</a>
           <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
           <span data-custom-nav></span>
+          <span data-lang-switch></span>
           <a href="contact.html" data-content-key="nav.contact">Contact</a>
         </div>
       </nav>
@@ -49,6 +72,7 @@
     <script>
       document.body.dataset.pageSlug = window.location.pathname.split("/").pop();
     </script>
+    <script src="i18n.js"></script>
     <script src="content.js"></script>
     <script src="media.js"></script>
     <script src="script.js"></script>

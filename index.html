@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        var p = location.pathname;
+        if (p === "/ar" || p.startsWith("/ar/")) {
+          document.documentElement.lang = "ar";
+          document.documentElement.dir = "rtl";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -9,20 +18,33 @@
       data-content-key="site.description"
     />
     <title>innovative axes | Digital Transformation Agency</title>
-    <link rel="icon" href="assets/logo-dark.png" data-media-key="logo-dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="innovative axes" />
+    <meta property="og:title" content="innovative axes | Digital Transformation Agency" data-content-key="site.title" />
+    <meta property="og:description" content="Transforming Business Through Innovation" data-content-key="hero.title" />
+    <meta property="og:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="innovative axes — Transforming Business Through Innovation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="innovative axes | Digital Transformation Agency" data-content-key="site.title" />
+    <meta name="twitter:description" content="Transforming Business Through Innovation" data-content-key="hero.title" />
+    <meta name="twitter:image" content="https://i-axes.com/assets/og-thumbnail.png" />
+    <link rel="apple-touch-icon" href="/assets/og-thumbnail.png" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="/styles.css?v=17" />
   </head>
   <body class="home-page">
     <header class="site-header" id="top">
       <nav class="nav-shell" aria-label="Primary navigation">
         <a class="brand" href="/" aria-label="innovative axes home">
-          <img class="brand-logo" src="assets/logo-dark.png" alt="innovative axes" data-media-key="logo-dark" />
+          <img class="brand-logo" src="/assets/logo-ia.png" alt="innovative axes" data-media-key="logo-dark" />
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span>
@@ -30,10 +52,11 @@
         </button>
         <div class="nav-links" id="nav-links">
           <a href="/" data-content-key="nav.home">Home</a>
-          <a href="about.html" data-content-key="nav.about">About</a>
-          <a href="solutions.html" data-content-key="nav.solutions">Solutions</a>
+          <a href="/about.html" data-content-key="nav.about">About</a>
+          <a href="/solutions.html" data-content-key="nav.solutions">Solutions</a>
           <span data-custom-nav></span>
-          <a href="contact.html" data-content-key="nav.contact">Contact</a>
+          <span data-lang-switch></span>
+          <a href="/contact.html" data-content-key="nav.contact">Contact</a>
           <a class="button button-nav" href="#cta" data-content-key="nav.cta">Get Started</a>
         </div>
       </nav>
@@ -51,7 +74,7 @@
             </p>
           </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="solutions.html" data-content-key="hero.ctaPrimary">Our Solutions</a>
+            <a class="button button-primary" href="/solutions.html" data-content-key="hero.ctaPrimary">Our Solutions</a>
             <a class="button button-secondary" href="#cta" data-content-key="hero.ctaSecondary">Book a Strategy Session</a>
           </div>
         </div>
@@ -86,7 +109,7 @@
         <div class="services-grid">
           <article class="service-card">
             <figure class="service-media">
-              <img src="assets/services/service-cloud.png" alt="" data-media-key="service-cloud" />
+              <img src="/assets/services/service-cloud.png" alt="" data-media-key="service-cloud" />
             </figure>
             <div class="service-card-body">
               <div class="service-copy">
@@ -95,12 +118,12 @@
                   Scale your infrastructure with resilient cloud architectures designed for performance and cost-efficiency.
                 </p>
               </div>
-              <a class="service-link" href="solution.html?service=cloud" data-content-key="services.1.link">Learn More →</a>
+              <a class="service-link" href="/solution.html?service=cloud" data-content-key="services.1.link">Learn More →</a>
             </div>
           </article>
           <article class="service-card">
             <figure class="service-media">
-              <img src="assets/services/service-ai.png" alt="" data-media-key="service-ai" />
+              <img src="/assets/services/service-ai.png" alt="" data-media-key="service-ai" />
             </figure>
             <div class="service-card-body">
               <div class="service-copy">
@@ -109,12 +132,12 @@
                   Leverage modern machine learning to automate complex workflows and gain predictive business insights.
                 </p>
               </div>
-              <a class="service-link" href="solution.html?service=ai" data-content-key="services.2.link">Learn More →</a>
+              <a class="service-link" href="/solution.html?service=ai" data-content-key="services.2.link">Learn More →</a>
             </div>
           </article>
           <article class="service-card">
             <figure class="service-media">
-              <img src="assets/services/service-digital.png" alt="" data-media-key="service-digital" />
+              <img src="/assets/services/service-digital.png" alt="" data-media-key="service-digital" />
             </figure>
             <div class="service-card-body">
               <div class="service-copy">
@@ -123,7 +146,7 @@
                   Our expert consultants design the roadmap for your digital journey, ensuring alignment with business goals.
                 </p>
               </div>
-              <a class="service-link" href="solution.html?service=digital" data-content-key="services.3.link">Learn More →</a>
+              <a class="service-link" href="/solution.html?service=digital" data-content-key="services.3.link">Learn More →</a>
             </div>
           </article>
         </div>
@@ -143,14 +166,14 @@
             <p class="cases-eyebrow" data-content-key="cases.eyebrow">Case Studies</p>
             <h2 data-content-key="cases.title">Featured Solutions</h2>
           </div>
-          <a class="button button-outline" href="solutions.html" data-content-key="cases.cta">View All Work</a>
+          <a class="button button-outline" href="/solutions.html" data-content-key="cases.cta">View All Work</a>
         </div>
         <div class="cases-grid">
           <figure class="case-card">
-            <img src="assets/figma/case-study-1.png" alt="" data-media-key="case-study-1" />
+            <img src="/assets/figma/case-study-1.png" alt="" data-media-key="case-study-1" />
           </figure>
           <figure class="case-card">
-            <img src="assets/figma/case-study-2.png" alt="" data-media-key="case-study-2" />
+            <img src="/assets/figma/case-study-2.png" alt="" data-media-key="case-study-2" />
           </figure>
         </div>
       </section>
@@ -161,7 +184,7 @@
           <p data-content-key="cta.body">
             Join hundreds of companies that have scaled their operations with our digital solutions.
           </p>
-          <a class="button button-primary" href="contact.html" data-content-key="cta.button">Start Your Journey</a>
+          <a class="button button-primary" href="/contact.html" data-content-key="cta.button">Start Your Journey</a>
         </div>
       </section>
     </main>
@@ -170,7 +193,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand brand-footer" href="/" aria-label="innovative axes home">
-            <img class="brand-logo" src="assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
+            <img class="brand-logo" src="/assets/logo-light.png" alt="innovative axes" data-media-key="logo-light" />
           </a>
           <p data-content-key="footer.description">
             Transforming legacy business into digital pioneers through elite engineering and strategic innovation.
@@ -185,17 +208,17 @@
         <div class="footer-menus">
           <div class="footer-menu">
             <p class="footer-menu-title" data-content-key="footer.company.title">Company</p>
-            <a href="about.html" data-content-key="footer.company.1">About Us</a>
+            <a href="/about.html" data-content-key="footer.company.1">About Us</a>
             <a href="#" data-content-key="footer.company.2">Careers</a>
-            <a href="contact.html" data-content-key="footer.company.3">Contact</a>
+            <a href="/contact.html" data-content-key="footer.company.3">Contact</a>
             <a href="#" data-content-key="footer.company.4">Press</a>
           </div>
           <div class="footer-menu">
             <p class="footer-menu-title" data-content-key="footer.services.title">Services</p>
-            <a href="solutions.html" data-content-key="footer.services.1">Strategy</a>
-            <a href="solutions.html" data-content-key="footer.services.2">Engineering</a>
-            <a href="solutions.html" data-content-key="footer.services.3">AI/ML</a>
-            <a href="solutions.html" data-content-key="footer.services.4">Cloud</a>
+            <a href="/solutions.html" data-content-key="footer.services.1">Strategy</a>
+            <a href="/solutions.html" data-content-key="footer.services.2">Engineering</a>
+            <a href="/solutions.html" data-content-key="footer.services.3">AI/ML</a>
+            <a href="/solutions.html" data-content-key="footer.services.4">Cloud</a>
           </div>
         </div>
       </div>
@@ -211,8 +234,9 @@
       </div>
     </footer>
 
-    <script src="content.js"></script>
-    <script src="media.js"></script>
-    <script src="script.js"></script>
+    <script src="/i18n.js"></script>
+    <script src="/content.js"></script>
+    <script src="/media.js"></script>
+    <script src="/script.js"></script>
   </body>
 </html>
