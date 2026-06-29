@@ -162,14 +162,21 @@ async function loadSolutionDetail() {
   let content = {};
   let mediaSlots = {};
 
+  if (window.__LOCALE_CONTENT__?.[locale]) {
+    content = { ...window.__LOCALE_CONTENT__[locale] };
+  }
+
   try {
     const [contentResponse, mediaResponse] = await Promise.all([
-      fetch(`/api/content?locale=${locale}`),
+      Object.keys(content).length ? Promise.resolve(null) : fetch(`/api/content?locale=${locale}`),
       fetch("/api/media"),
     ]);
-    if (contentResponse.ok) {
+    if (contentResponse?.ok) {
       const data = await contentResponse.json();
       content = data.content || {};
+    } else if (!Object.keys(content).length && locale === "ar") {
+      const fallback = await fetch("/locales/ar.json");
+      if (fallback.ok) content = await fallback.json();
     }
     if (mediaResponse.ok) {
       const data = await mediaResponse.json();

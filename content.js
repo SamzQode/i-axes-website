@@ -9,47 +9,83 @@ function localizeHref(path) {
   return path;
 }
 
+function applyContentMap(content) {
+  document.querySelectorAll("[data-content-key]").forEach((element) => {
+    const value = content[element.dataset.contentKey];
+    if (value == null) return;
+
+    if (element.dataset.contentAttr === "placeholder") {
+      element.placeholder = value;
+    } else if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+      element.value = value;
+    } else if (element.tagName === "A" && element.dataset.contentAttr === "href") {
+      element.href = value;
+    } else if (element.tagName === "META") {
+      element.content = value;
+    } else if (element.tagName === "OPTION") {
+      element.textContent = value;
+    } else {
+      element.textContent = value;
+    }
+  });
+
+  const titleKey = document.body?.dataset?.pageTitleKey;
+  if (titleKey && content[titleKey]) {
+    document.title = content[titleKey];
+  } else if (content["site.title"]) {
+    document.title = content["site.title"];
+  }
+
+  document.querySelectorAll("[data-sending-key]").forEach((element) => {
+    const key = element.dataset.sendingKey;
+    if (content[key]) element.dataset.sendingLabel = content[key];
+  });
+
+  window.iAxesI18n?.localizeStaticLinks?.();
+  window.iAxesI18n?.injectLangSwitch?.();
+}
+
+async function fetchContentMap(locale) {
+  if (window.__LOCALE_CONTENT__?.[locale]) {
+    return { ...window.__LOCALE_CONTENT__[locale] };
+  }
+
+  try {
+    const response = await fetch(`/api/content?locale=${locale}`);
+    if (response.ok) {
+      const data = await response.json();
+      if (data.content && Object.keys(data.content).length > 0) {
+        return data.content;
+      }
+    }
+  } catch (_error) {
+    /* fall through to static bundle */
+  }
+
+  if (locale === "ar") {
+    try {
+      const response = await fetch("/locales/ar.json");
+      if (response.ok) {
+        return await response.json();
+      }
+    } catch (_error) {
+      /* no static bundle */
+    }
+  }
+
+  return {};
+}
+
 async function applyDynamicContent() {
   try {
     const locale = getLocale();
-    const [contentResponse, pagesResponse] = await Promise.all([
-      fetch(`/api/content?locale=${locale}`),
+    const [content, pagesResponse] = await Promise.all([
+      fetchContentMap(locale),
       fetch("/api/pages"),
     ]);
 
-    if (contentResponse.ok) {
-      const { content } = await contentResponse.json();
-
-      document.querySelectorAll("[data-content-key]").forEach((element) => {
-        const value = content[element.dataset.contentKey];
-        if (value == null) return;
-
-        if (element.dataset.contentAttr === "placeholder") {
-          element.placeholder = value;
-        } else if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
-          element.value = value;
-        } else if (element.tagName === "A" && element.dataset.contentAttr === "href") {
-          element.href = value;
-        } else if (element.tagName === "META") {
-          element.content = value;
-        } else if (element.tagName === "OPTION") {
-          element.textContent = value;
-        } else {
-          element.textContent = value;
-        }
-      });
-
-      if (content["site.title"]) {
-        document.title = content["site.title"];
-      }
-
-      document.querySelectorAll("[data-sending-key]").forEach((element) => {
-        const key = element.dataset.sendingKey;
-        if (content[key]) element.dataset.sendingLabel = content[key];
-      });
-
-      window.iAxesI18n?.localizeStaticLinks?.();
-      window.iAxesI18n?.injectLangSwitch?.();
+    if (content && Object.keys(content).length > 0) {
+      applyContentMap(content);
     }
 
     if (pagesResponse.ok) {
@@ -80,18 +116,9 @@ async function loadCustomPage() {
   try {
     const response = await fetch(`/api/pages/${slug}`);
     if (!response.ok) {
-      let notFound = "Page not found";
-      let returnHome = "Return home";
-      try {
-        const contentRes = await fetch(`/api/content?locale=${locale}`);
-        if (contentRes.ok) {
-          const { content } = await contentRes.json();
-          notFound = content["ui.pageNotFound"] || notFound;
-          returnHome = content["ui.returnHome"] || returnHome;
-        }
-      } catch (_error) {
-        /* use defaults */
-      }
+      const content = await fetchContentMap(locale);
+      const notFound = content["ui.pageNotFound"] || "Page not found";
+      const returnHome = content["ui.returnHome"] || "Return home";
       document.body.innerHTML = `<main class="page-shell"><section class="section-light"><h1>${notFound}</h1><p><a href="${localizeHref("/")}">${returnHome}</a></p></section></main>`;
       return;
     }
